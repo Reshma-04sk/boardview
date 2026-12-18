@@ -1,0 +1,35 @@
+{
+  "id": "mpu6050",
+  "name": "MPU-6050 6-Axis IMU",
+  "category": "Sensor",
+  "summary": "3-axis accelerometer and 3-axis gyroscope on I2C. Breakout board shown.",
+  "model": "/models/mpu6050.glb",
+  "placeholder": true,
+  "staticImage": "/images/mpu6050.svg",
+  "parts": [
+    { "name": "board", "position": [0, 0, 0.08], "explodedOffset": [0, 0, 0] },
+    { "name": "sensor", "position": [0, 0, 0.22], "explodedOffset": [0, 0, 1.2] },
+    { "name": "header", "position": [0, -0.6, 0.38], "explodedOffset": [0, -1.2, 1.0] }
+  ],
+  "pins": [
+    {
+      "number": null,
+      "name": "VDD",
+      "function": "Supply voltage for the sensor and digital core.",
+      "voltageMin": 2.375,
+      "voltageMax": 3.46,
+      "source": "https://cdn.sparkfun.com/datasheets/Components/General%20IC/PS-MPU-6000A.pdf",
+      "anchor": [-0.8, -0.6, 0.4]
+    },
+    {
+      "number": 8,
+      "name": "VLOGIC",
+      "function": "Logic-level reference for the I2C interface (MPU-6050 only). Must not exceed VDD.",
+      "voltageMin": 1.71,
+      "voltageMax": null,
+      "source": "https://cdn.sparkfun.com/datasheets/Components/General%20IC/PS-MPU-6000A.pdf",
+      "anchor": [-0.6, -0.6, 0.4]
+    }
+  ],
+  "sourceUrl": "https://cdn.sparkfun.com/datasheets/Components/General%20IC/PS-MPU-6000A.pdf"
+}

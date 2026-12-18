@@ -1,0 +1,38 @@
+{
+  "id": "arduino-uno",
+  "name": "Arduino Uno Rev3",
+  "category": "Microcontroller",
+  "summary": "ATmega328P board with 14 digital I/O pins, 6 analog inputs, and a USB-B connector.",
+  "model": "/models/arduino-uno.glb",
+  "placeholder": true,
+  "staticImage": "/images/arduino-uno.svg",
+  "parts": [
+    { "name": "board", "position": [0, 0, 0.08], "explodedOffset": [0, 0, 0] },
+    { "name": "mcu", "position": [0.4, 0, 0.26], "explodedOffset": [0, 0, 2.0] },
+    { "name": "usb", "position": [-3.0, 1.2, 0.6], "explodedOffset": [-1.5, 1.5, 1.2] },
+    { "name": "power_jack", "position": [-3.0, -1.2, 0.6], "explodedOffset": [-1.5, -1.5, 1.2] },
+    { "name": "header_digital", "position": [0.6, 2.5, 0.5], "explodedOffset": [0, 2.8, 1.5] },
+    { "name": "header_power", "position": [-1.3, -2.5, 0.5], "explodedOffset": [0, -2.8, 1.5] }
+  ],
+  "pins": [
+    {
+      "number": null,
+      "name": "5V",
+      "function": "Regulated 5 V output. Feeding power into this pin bypasses the regulator and can damage the board.",
+      "voltageMin": 5.0,
+      "voltageMax": 5.0,
+      "source": "https://docs.arduino.cc/retired/boards/arduino-uno-rev3-with-long-pins/",
+      "anchor": [-1.3, -2.2, 0.8]
+    },
+    {
+      "number": null,
+      "name": "VIN",
+      "function": "External supply input. Recommended 7 to 12 V; absolute limit 6 to 20 V.",
+      "voltageMin": 7.0,
+      "voltageMax": 12.0,
+      "source": "https://docs.arduino.cc/retired/boards/arduino-uno-rev3-with-long-pins/",
+      "anchor": [-0.9, -2.2, 0.8]
+    }
+  ],
+  "sourceUrl": "https://docs.arduino.cc/retired/boards/arduino-uno-rev3-with-long-pins/"
+}

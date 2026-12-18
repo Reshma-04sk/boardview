@@ -1,0 +1,16 @@
+{
+  "id": "rc-set",
+  "name": "Resistor and Capacitor Set",
+  "category": "Passive components",
+  "summary": "A resistor and a capacitor on a tray. Pin and rating data not verified yet.",
+  "model": "/models/rc-set.glb",
+  "placeholder": true,
+  "staticImage": "/images/rc-set.svg",
+  "parts": [
+    { "name": "tray", "position": [0, 0, 0.05], "explodedOffset": [0, 0, 0] },
+    { "name": "resistor", "position": [-1.0, 0.8, 0.125], "explodedOffset": [-0.5, 1.2, 1.0] },
+    { "name": "capacitor", "position": [1.0, 0.8, 0.25], "explodedOffset": [0.5, 1.2, 1.2] }
+  ],
+  "pins": [],
+  "sourceUrl": null
+}

@@ -1,0 +1,16 @@
+{
+  "id": "led-photodiode",
+  "name": "LED with Photodiode",
+  "category": "Optoelectronics",
+  "summary": "An LED and a photodiode side by side on one base. Pin data not verified yet.",
+  "model": "/models/led-photodiode.glb",
+  "placeholder": true,
+  "staticImage": "/images/led-photodiode.svg",
+  "parts": [
+    { "name": "base", "position": [0, 0, 0.08], "explodedOffset": [0, 0, 0] },
+    { "name": "led", "position": [-0.5, 0, 0.46], "explodedOffset": [-0.8, 0, 1.5] },
+    { "name": "photodiode", "position": [0.5, 0, 0.46], "explodedOffset": [0.8, 0, 1.5] }
+  ],
+  "pins": [],
+  "sourceUrl": null
+}

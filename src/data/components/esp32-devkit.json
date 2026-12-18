@@ -1,0 +1,28 @@
+{
+  "id": "esp32-devkit",
+  "name": "ESP32 Dev Board",
+  "category": "Microcontroller",
+  "summary": "Wi-Fi and Bluetooth microcontroller module on a breakout dev board.",
+  "model": "/models/esp32-devkit.glb",
+  "placeholder": true,
+  "staticImage": "/images/esp32-devkit.svg",
+  "parts": [
+    { "name": "board", "position": [0, 0, 0.08], "explodedOffset": [0, 0, 0] },
+    { "name": "module", "position": [0.3, 0, 0.31], "explodedOffset": [0, 0, 2.0] },
+    { "name": "header_left", "position": [0, 1.25, 0.38], "explodedOffset": [0, 2.0, 1.5] },
+    { "name": "header_right", "position": [0, -1.25, 0.38], "explodedOffset": [0, -2.0, 1.5] },
+    { "name": "usb", "position": [-2.7, 0, 0.28], "explodedOffset": [-2.0, 0, 1.0] }
+  ],
+  "pins": [
+    {
+      "number": null,
+      "name": "VDD33",
+      "function": "Power supply for the module. Recommended 3.0 to 3.6 V.",
+      "voltageMin": 3.0,
+      "voltageMax": 3.6,
+      "source": "https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32_datasheet_en.pdf",
+      "anchor": [0.9, 0.9, 0.5]
+    }
+  ],
+  "sourceUrl": "https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32_datasheet_en.pdf"
+}

@@ -1,54 +1,8 @@
 [
   {
-    "id": "pi-zero",
-    "url": "/models/pi-zero.glb",
-    "lengthMm": 65,
-    "approxSize": false,
-    "bytes": 163884,
-    "credit": {
-      "title": "Raspberry Pi Zero",
-      "author": "GameDevGiant",
-      "authorUrl": "https://sketchfab.com/GameDevGiant",
-      "license": "CC-BY-4.0",
-      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
-      "source": "https://sketchfab.com/3d-models/raspberry-pi-zero-fb674342de9d4e2aa747262bb9e24f83"
-    }
-  },
-  {
-    "id": "arduino-uno",
-    "url": "/models/arduino-uno.glb",
-    "lengthMm": 68.6,
-    "approxSize": false,
-    "bytes": 182948,
-    "credit": {
-      "title": "Arduino UNO - Low Poly",
-      "author": "Spark",
-      "authorUrl": "https://sketchfab.com/muammar.yacoob",
-      "license": "CC-BY-4.0",
-      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
-      "source": "https://sketchfab.com/3d-models/arduino-uno-low-poly-43cebeb50dc14ab490b553f0a0077eb9"
-    }
-  },
-  {
-    "id": "esp32",
-    "url": "/models/esp32.glb",
-    "lengthMm": 51,
-    "approxSize": true,
-    "bytes": 103088,
-    "credit": {
-      "title": "ESP32",
-      "author": "davydtovstyj",
-      "authorUrl": "https://sketchfab.com/davydtovstyj",
-      "license": "CC-BY-4.0",
-      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
-      "source": "https://sketchfab.com/3d-models/esp32-78c2b5a932a1463bbc6e8ada630a0545"
-    }
-  },
-  {
     "id": "arduino-nano",
+    "file": "arduino_nano_v3_mini_usb_download_free.glb",
     "url": "/models/arduino-nano.glb",
-    "lengthMm": 45,
-    "approxSize": false,
     "bytes": 193232,
     "credit": {
       "title": "Arduino Nano V3 Mini USB download free",
@@ -60,10 +14,93 @@
     }
   },
   {
+    "id": "arduino-uno",
+    "file": "arduino_uno_-_low_poly.glb",
+    "url": "/models/arduino-uno.glb",
+    "bytes": 182948,
+    "credit": {
+      "title": "Arduino UNO - Low Poly",
+      "author": "Spark",
+      "authorUrl": "https://sketchfab.com/muammar.yacoob",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "source": "https://sketchfab.com/3d-models/arduino-uno-low-poly-43cebeb50dc14ab490b553f0a0077eb9"
+    }
+  },
+  {
+    "id": "breadboard",
+    "file": "breadboard.glb",
+    "url": "/models/breadboard.glb",
+    "bytes": 490704,
+    "credit": {
+      "title": "Breadboard",
+      "author": "VirtualUniversity",
+      "authorUrl": "https://sketchfab.com/VirtualUniversity",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "source": "https://sketchfab.com/3d-models/breadboard-49f5ff2407f14b8da36e00d25cffa26d"
+    }
+  },
+  {
+    "id": "dht22",
+    "file": "dht22_temperature_sensor_module.glb",
+    "url": "/models/dht22.glb",
+    "bytes": 90384,
+    "credit": {
+      "title": "DHT22 Temperature Sensor Module",
+      "author": "YouniqueĪdeaStudio",
+      "authorUrl": "https://sketchfab.com/sinnervoncrawsz",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "source": "https://sketchfab.com/3d-models/dht22-temperature-sensor-module-c46a658784034c679e4907bbddad0093"
+    }
+  },
+  {
+    "id": "esp32",
+    "file": "esp32.glb",
+    "url": "/models/esp32.glb",
+    "bytes": 103088,
+    "credit": {
+      "title": "ESP32",
+      "author": "davydtovstyj",
+      "authorUrl": "https://sketchfab.com/davydtovstyj",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "source": "https://sketchfab.com/3d-models/esp32-78c2b5a932a1463bbc6e8ada630a0545"
+    }
+  },
+  {
+    "id": "esp32-cam-shield",
+    "file": "camera_shield_esp32-cam__wemos_d1_mini.glb",
+    "url": "/models/esp32-cam-shield.glb",
+    "bytes": 340920,
+    "credit": {
+      "title": "Camera shield ESP32-CAM | Wemos D1 Mini",
+      "author": "Stichting Consortium Beroepsonderwijs",
+      "authorUrl": "https://sketchfab.com/scb3d",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "source": "https://sketchfab.com/3d-models/camera-shield-esp32-cam-wemos-d1-mini-96f87f90fd83441d94b2e6f646e06661"
+    }
+  },
+  {
+    "id": "lcd-16x2",
+    "file": "lcd_16x2.glb",
+    "url": "/models/lcd-16x2.glb",
+    "bytes": 56224,
+    "credit": {
+      "title": "LCD 16x2",
+      "author": "Zeyad Hamed",
+      "authorUrl": "https://sketchfab.com/Zeyad_Hamed",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "source": "https://sketchfab.com/3d-models/lcd-16x2-067c99a33b274263b611bdf06f1b3c8a"
+    }
+  },
+  {
     "id": "nano-servo-shield",
+    "file": "arduino_nano_servo_shield.glb",
     "url": "/models/nano-servo-shield.glb",
-    "lengthMm": 60,
-    "approxSize": true,
     "bytes": 314960,
     "credit": {
       "title": "Arduino Nano Servo Shield",
@@ -75,10 +112,23 @@
     }
   },
   {
+    "id": "oled-128x64",
+    "file": "display_oled_128x64.glb",
+    "url": "/models/oled-128x64.glb",
+    "bytes": 333888,
+    "credit": {
+      "title": "Display OLED 128X64",
+      "author": "Robótica Paraná",
+      "authorUrl": "https://sketchfab.com/roboticaparana",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "source": "https://sketchfab.com/3d-models/display-oled-128x64-917cce8c366c4fe18c3347366d91d57c"
+    }
+  },
+  {
     "id": "pi-cam",
+    "file": "raspberry_pi_cam_v2.1.glb",
     "url": "/models/pi-cam.glb",
-    "lengthMm": 25,
-    "approxSize": false,
     "bytes": 1925372,
     "credit": {
       "title": "RaspBerry Pi Cam V2.1",
@@ -87,6 +137,34 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
       "source": "https://sketchfab.com/3d-models/raspberry-pi-cam-v21-42225e7f8e7a4cbab6e86b4e912efd5a"
+    }
+  },
+  {
+    "id": "pi-zero",
+    "file": "raspberry_pi_zero.glb",
+    "url": "/models/pi-zero.glb",
+    "bytes": 163884,
+    "credit": {
+      "title": "Raspberry Pi Zero",
+      "author": "GameDevGiant",
+      "authorUrl": "https://sketchfab.com/GameDevGiant",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "source": "https://sketchfab.com/3d-models/raspberry-pi-zero-fb674342de9d4e2aa747262bb9e24f83"
+    }
+  },
+  {
+    "id": "servo-sg90",
+    "file": "servo_sg90.glb",
+    "url": "/models/servo-sg90.glb",
+    "bytes": 492300,
+    "credit": {
+      "title": "Servo Sg90",
+      "author": "hackerman_den",
+      "authorUrl": "https://sketchfab.com/hackerman_den",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "source": "https://sketchfab.com/3d-models/servo-sg90-678b4e9b7a1a4a2c80e1c981921afb90"
     }
   }
 ]

@@ -1,0 +1,21 @@
+/* Design tokens: one near-black, one off-white, one raspberry accent. */
+:root {
+  --bg: #07080b;
+  --bg-raised: rgb(16 18 24 / 0.62);
+  --text: #ecebe6;
+  --muted: #8b8f98;
+  --line: rgb(255 255 255 / 0.1);
+  --line-strong: rgb(255 255 255 / 0.22);
+  --accent: #ff3d6e;
+  --accent-glow: rgb(255 61 110 / 0.45);
+  --gold: #e8b65a;
+  --viz-a: #3b4254;
+  --viz-b: #2b3d63;
+  --viz-c: #6a2c40;
+
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}

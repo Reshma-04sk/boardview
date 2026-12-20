@@ -1,77 +1,62 @@
-# boardview: 3D ECE Component Explorer
+# boardview: a 3D scroll teardown of the Raspberry Pi Camera v2.1
 
-A portfolio site with an interactive 3D explorer for electronics components. The 3D is used only for hardware components. Project pages are plain 2D cards.
-
-- Hero with one slowly rotating 3D board
-- Component Explorer: rotate, zoom, show labels, explode view, and click pins for their function and voltage range
-- Projects as 2D cards from `src/data/projects.json`
-- About and Contact
+A cinematic, scroll-driven product page. One WebGL scene sits behind the page, and scrolling moves the camera through a keyframed story: hero → lens close-up → sensor reveal → connector → exploded view → horizontal gallery → parallax columns → numbers → outro.
 
 ## Stack
 
-Vite, React, and TypeScript. three.js through `@react-three/fiber` and `@react-three/drei`. Vitest for unit tests, Playwright for the smoke test, and ESLint and Prettier for code quality. Models are built in Blender.
+| Layer   | Tools                                                                                                                      |
+| ------- | -------------------------------------------------------------------------------------------------------------------------- |
+| App     | Vite, React 19, TypeScript                                                                                                 |
+| 3D      | three.js through `@react-three/fiber` and `@react-three/drei`; `@react-three/postprocessing` for bloom, vignette and grain |
+| Motion  | GSAP (ScrollTrigger, SplitText) and Lenis smooth scroll, both driven by the GSAP ticker                                    |
+| Type    | Space Grotesk (display) and JetBrains Mono (labels), self-hosted with Fontsource                                           |
+| Quality | Vitest (unit), Playwright (e2e), ESLint, Prettier                                                                          |
+
+## How the scroll story works
+
+- Each section has `data-beat="n"`. `src/lib/scroll.ts` measures section tops and turns the scroll position into a fractional **beat**: section _n_ at the top of the viewport is beat _n_.
+- `src/lib/timeline.ts` holds the **keyframes**: camera position, model rotation and offset, explode amount and rim light strength at given beats. `poseAt(beat)` eases between them.
+- `src/scene/PiCamera.tsx` and `src/scene/CameraRig.tsx` read the beat every frame and smooth toward the pose. React never re-renders while you scroll.
+- The sticky sections (specs, teardown, gallery) use CSS `position: sticky` rather than GSAP pins, so section tops stay stable for the beat tracker.
+- `src/scene/parts.ts` lists which model nodes move in the exploded view and where the 3D labels attach.
+
+To retune a shot, edit `KEYFRAMES` in `src/lib/timeline.ts`. In dev you can try poses live from the console:
+
+```js
+__scroll.override = { explode: 1, rot: [0, 1, 0] } // force a pose
+__scroll.override = null // back to scroll control
+```
+
+Add `?debug` to the URL for orbit controls and axes.
 
 ## Setup
 
 ```bash
 npm install
-npm run dev          # local dev server
+npm run dev          # http://localhost:5173
 ```
 
 ## Scripts
 
-| Command                   | What it does                                                            |
-| ------------------------- | ----------------------------------------------------------------------- |
-| `npm run dev`             | Start the dev server                                                    |
-| `npm run build`           | Type-check and build for production                                     |
-| `npm run preview`         | Serve the production build                                              |
-| `npm test`                | Run the Vitest unit tests                                               |
-| `npm run e2e`             | Run the Playwright smoke test (builds and serves the app first)         |
-| `npm run lint`            | Run ESLint                                                              |
-| `npm run format`          | Format all files with Prettier                                          |
-| `npm run models:compress` | Compress GLBs in `public/models` with meshopt and check the 5 MB budget |
+| Command                   | What it does                                                                           |
+| ------------------------- | -------------------------------------------------------------------------------------- |
+| `npm run dev`             | Start the dev server                                                                   |
+| `npm run build`           | Type-check and build for production                                                    |
+| `npm run preview`         | Serve the production build                                                             |
+| `npm test`                | Vitest unit tests (timeline, beat mapping, easing)                                     |
+| `npm run e2e`             | Playwright smoke tests on desktop and phone. Uses your installed Chrome for GPU WebGL. |
+| `npm run lint`            | ESLint                                                                                 |
+| `npm run format`          | Prettier                                                                               |
+| `npm run models:compress` | Compress GLBs in `public/models` (meshopt and WebP) and check the 5 MB budget          |
 
-## Adding a component
+## Accessibility and performance
 
-1. **Data.** Create `src/data/components/<id>.json` with these fields:
-   - `id`, `name`, `category`, `summary`
-   - `model` (path under `/models/`) and `placeholder` (true or false)
-   - `staticImage` (path under `/images/`, used when WebGL is unavailable)
-   - `parts`: each has `name`, `position`, and `explodedOffset` (in cm). Names must match the GLB node names.
-   - `pins`: each has `number` (or `null`), `name`, `function`, `voltageMin`, `voltageMax`, `source`, and `anchor`.
-   - `sourceUrl`
-2. **Pin values.** Take functions and voltage ranges from the manufacturer datasheet. Put the datasheet URL in `sourceUrl` and each pin's `source`. If you cannot verify a value, set it to `null` and note it in `CHANGELOG.md`. Never guess electrical values.
-3. **Model.** Add the component to the `SHAPES` table in `scripts/blender/build_placeholders.py` and run it, or export a licensed GLB to `public/models/<id>.glb`. Then run `npm run models:compress`.
-4. **Static image.** Add `public/images/<id>.svg`.
-5. **Check.** Run `npm test` and `npm run build`. The loader rejects invalid data and reports the field path.
+- `prefers-reduced-motion`: no smooth scroll, no text splitting or counters, and the gallery stacks vertically.
+- Phones (under 768 px): no postprocessing, lower pixel ratio, the board framed above the copy, and the gallery as a vertical list.
+- three.js loads in its own chunk behind the preloader. If WebGL is unavailable, a static gradient replaces the scene and all text stays readable.
+- The model is 1.9 MB, down from 17 MB, with node names kept for the explode.
 
-## Model licenses
+## Model and data
 
-Every model and its source are listed in `public/models/LICENSES.md`. Only add models whose license allows reuse, and record the author and source before adding the file. If no licensed model exists for a component, build a placeholder in Blender and label it "placeholder" in the JSON and in `LICENSES.md`.
-
-### Building placeholders in Blender
-
-Blender 5.3 is used headless:
-
-```bash
-"C:/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b --factory-startup --python scripts/blender/build_placeholders.py
-npm run models:compress
-```
-
-## Personal details
-
-Replace the placeholders in `src/data/site.ts` (name, title, email, intro). Add real projects to `src/data/projects.json`. Only projects with a real link or result are shown, and any text marked `[ADD]` hides the project.
-
-## Deploy to Vercel
-
-1. Push the repository to GitHub.
-2. In Vercel, choose "Add New Project" and import the repository.
-3. Use these settings, which Vercel usually detects for Vite:
-   - Framework preset: Vite
-   - Build command: `npm run build`
-   - Output directory: `dist`
-4. Deploy. Later pushes to the main branch redeploy automatically.
-
-## Known gaps
-
-See `CHANGELOG.md` for placeholder models and pin values that are still `null`.
+- The model is "Raspberry Pi Cam V2.1" by F2A on Sketchfab, under CC BY 4.0. Attribution is in the page footer and in `public/models/LICENSES.md`.
+- Specifications come from the Raspberry Pi camera documentation. See `CHANGELOG.md` for their verification status.

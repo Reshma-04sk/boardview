@@ -110,7 +110,7 @@ export const KEYFRAMES: Keyframe[] = [
   k(4.3, { cam: [0, 0, 9], rot: [0.3, 2.6, 0.2], offset: [0, 0, -2.5], rim: 0.5 }),
   k(5.3, { cam: [0, 0, 9], rot: [-0.2, 4.4, 0.1], offset: [2.4, -0.2, -4], rim: 0.4 }),
   // Outro: face the viewer, centred above the headline, full rim.
-  k(6, { cam: [0, 0, 9.5], rot: [0, 2 * Math.PI, 0], offset: [0, 1.2, 0], rim: 0.8 }),
+  k(6, { cam: [0, 0, 12], rot: [0, 2 * Math.PI, 0], offset: [0, 1.75, 0], rim: 0.8 }),
 ]
 
 /** Smoothstep easing, so the camera eases into and out of every keyframe. */

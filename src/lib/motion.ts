@@ -2,6 +2,12 @@
 
 export const MOBILE_QUERY = '(max-width: 767px)'
 export const REDUCED_QUERY = '(prefers-reduced-motion: reduce)'
+/**
+ * gsap.matchMedia conditions. Written positively: "X and not Y" is not valid
+ * media-query syntax, and an invalid query silently never matches.
+ */
+export const MOTION_QUERY = '(prefers-reduced-motion: no-preference)'
+export const DESKTOP_MOTION_QUERY = '(min-width: 768px) and (prefers-reduced-motion: no-preference)'
 
 export function prefersReducedMotion(): boolean {
   return typeof window !== 'undefined' && window.matchMedia?.(REDUCED_QUERY).matches === true

@@ -47,6 +47,7 @@ export interface HotspotSpec {
   side: 'left' | 'right'
 }
 
+// The teardown labels only the lens stack; the legend beside the model names every layer.
 export const HOTSPOTS: HotspotSpec[] = [
   {
     id: 'spec-lens',
@@ -72,13 +73,13 @@ export const HOTSPOTS: HotspotSpec[] = [
     beats: [1.78, 2.0],
     side: 'right',
   },
-  { id: 'td-lens', node: 'cam3', title: 'Lens', detail: '01', beats: [2.55, 3.0], side: 'right' },
+  { id: 'td-lens', node: 'cam3', title: 'Lens', detail: '01', beats: [2.5, 2.92], side: 'right' },
   {
     id: 'td-filter',
     node: 'cam5',
     title: 'IR-cut filter',
     detail: '02',
-    beats: [2.6, 3.0],
+    beats: [2.56, 2.92],
     side: 'right',
   },
   {
@@ -86,23 +87,7 @@ export const HOTSPOTS: HotspotSpec[] = [
     node: 'cam2',
     title: 'Lens holder',
     detail: '03',
-    beats: [2.65, 3.0],
+    beats: [2.62, 2.92],
     side: 'right',
-  },
-  {
-    id: 'td-sensor',
-    node: 'BOARD_15',
-    title: 'Image sensor',
-    detail: '04',
-    beats: [2.7, 3.0],
-    side: 'left',
-  },
-  {
-    id: 'td-csi',
-    node: 'BOARD_10',
-    title: 'CSI-2 connector',
-    detail: '05',
-    beats: [2.75, 3.0],
-    side: 'left',
   },
 ]

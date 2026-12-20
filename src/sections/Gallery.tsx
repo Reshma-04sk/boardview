@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { galleryCards } from '../data/content'
 import { gsap, ScrollTrigger } from '../lib/scroll'
-import { MOBILE_QUERY, REDUCED_QUERY } from '../lib/motion'
+import { DESKTOP_MOTION_QUERY } from '../lib/motion'
 import { useGsap } from '../lib/useGsap'
 import { CardVisual } from './CardVisual'
 
@@ -18,7 +18,7 @@ export function Gallery() {
 
   useGsap(root, () => {
     const mm = gsap.matchMedia()
-    mm.add(`not ${MOBILE_QUERY} and not ${REDUCED_QUERY}`, () => {
+    mm.add(DESKTOP_MOTION_QUERY, () => {
       const section = root.current!
       const rail = track.current!
       const distance = () => Math.max(0, rail.scrollWidth - window.innerWidth)

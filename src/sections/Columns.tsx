@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { columns } from '../data/content'
 import { gsap } from '../lib/scroll'
-import { REDUCED_QUERY } from '../lib/motion'
+import { MOTION_QUERY } from '../lib/motion'
 import { useGsap } from '../lib/useGsap'
 
 /** Opposing column speeds, in % of each column's height over the section's scroll. */
@@ -16,7 +16,7 @@ export function Columns() {
 
   useGsap(root, () => {
     const mm = gsap.matchMedia()
-    mm.add(`not ${REDUCED_QUERY}`, () => {
+    mm.add(MOTION_QUERY, () => {
       gsap.utils.toArray<HTMLElement>('.col').forEach((col, i) => {
         gsap.fromTo(
           col,

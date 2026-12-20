@@ -32,6 +32,12 @@ test('preloader hands off, hero reveals, and every section scrolls into view', a
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await expect(page.locator('canvas')).toHaveCount(1)
 
+  // On wide screens the gallery becomes a horizontal track: its height is set from the track width.
+  const wide = (page.viewportSize()?.width ?? 0) >= 768
+  const galleryHeight = await page.locator('#gallery').evaluate((el) => el.style.height)
+  if (wide) expect(galleryHeight).toMatch(/px$/)
+  else expect(galleryHeight).toBe('')
+
   for (const id of SECTIONS) {
     await page.evaluate((target) => document.getElementById(target)?.scrollIntoView(), id)
     await expect(page.locator(`#${id}`)).toBeInViewport({ ratio: 0.05 })

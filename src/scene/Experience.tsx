@@ -49,7 +49,7 @@ export default function Experience({ onReady, onProgress }: ExperienceProps) {
           }}
         >
           <color attach="background" args={[BG]} />
-          <fog attach="fog" args={[BG, 11, 26]} />
+          <fog attach="fog" args={[BG, 13, 28]} />
 
           {/* Key: one strong warm-white light from top left. */}
           <directionalLight position={[-4, 6, 5]} intensity={2.4} color="#fff4e6" />

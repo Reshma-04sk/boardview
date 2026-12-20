@@ -3,6 +3,8 @@ import { defineConfig, devices } from '@playwright/test'
 export default defineConfig({
   testDir: 'e2e',
   fullyParallel: true,
+  // Each test runs a GPU WebGL scene; more than two at once starves the preloader on laptops.
+  workers: 2,
   reporter: 'list',
   use: {
     baseURL: 'http://localhost:4173',

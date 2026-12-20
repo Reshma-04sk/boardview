@@ -16,9 +16,32 @@ for (const file of glbs) {
   const input = join(dir, file)
   const tmp = join(dir, file.replace(/\.glb$/, '.tmp.glb'))
   const before = statSync(input).size
-  execFileSync(process.execPath, [cli, 'optimize', input, tmp, '--compress', 'meshopt'], {
-    stdio: 'inherit',
-  })
+  // Keep the node tree intact (no join, flatten, instance or palette): the scene animates
+  // named nodes such as cam3 (lens) and BOARD_10 (connector) for the exploded view.
+  execFileSync(
+    process.execPath,
+    [
+      cli,
+      'optimize',
+      input,
+      tmp,
+      '--compress',
+      'meshopt',
+      '--texture-compress',
+      'webp',
+      '--texture-size',
+      '1024',
+      '--join',
+      'false',
+      '--flatten',
+      'false',
+      '--instance',
+      'false',
+      '--palette',
+      'false',
+    ],
+    { stdio: 'inherit' },
+  )
   renameSync(tmp, input)
   const after = statSync(input).size
   console.log(`${file}: ${before} -> ${after} bytes`)

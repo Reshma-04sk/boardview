@@ -2,18 +2,16 @@
 
 Every GLB in this folder is listed here with its source and license.
 
-| File | Component | Source | License | Status |
+| File | Subject | Author and source | License | Changes |
 | --- | --- | --- | --- | --- |
-| `esp32-devkit.glb` | ESP32 Dev Board | Built in Blender for this project (`scripts/blender/build_placeholders.py`) | Original work, no third-party source | Placeholder |
-| `arduino-uno.glb` | Arduino Uno Rev3 | Built in Blender for this project | Original work, no third-party source | Placeholder |
-| `mpu6050.glb` | MPU-6050 6-Axis IMU | Built in Blender for this project | Original work, no third-party source | Placeholder |
-| `ds18b20.glb` | DS18B20 Digital Thermometer | Built in Blender for this project | Original work, no third-party source | Placeholder |
-| `led-photodiode.glb` | LED with Photodiode | Built in Blender for this project | Original work, no third-party source | Placeholder |
-| `rc-set.glb` | Resistor and Capacitor Set | Built in Blender for this project | Original work, no third-party source | Placeholder |
+| `pi-cam-v2.glb` | Raspberry Pi Camera Module v2.1 | "Raspberry Pi Cam V2.1" by F2A, published on Sketchfab | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Compressed with gltf-transform (meshopt geometry, WebP textures at 1024 px, 50% simplification). Geometry and node names otherwise unchanged. |
+
+The site footer carries the matching attribution line, as CC BY 4.0 requires.
+
+TODO: add the direct Sketchfab URL of the model to this table and the footer. It was not recorded when the file was downloaded.
 
 ## Process for adding a model
 
-1. Find a model whose license allows reuse, such as CC0 or CC-BY. Record its author, source URL, and license here before you add the file.
-2. For CC-BY, include the attribution line in the site footer or the component panel.
-3. Compress the file with `npm run models:compress`. The total budget is 5 MB.
-4. If no licensed model fits, build a placeholder in Blender with `scripts/blender/build_placeholders.py`, set `"placeholder": true` in the component JSON, and mark it "Placeholder" in this table.
+1. Use only models whose license allows reuse, such as CC0 or CC BY. Record the author, source URL and license here before adding the file.
+2. For CC BY, add the attribution line to the site footer.
+3. Run `npm run models:compress`. The total budget is 5 MB.

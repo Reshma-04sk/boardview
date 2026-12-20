@@ -1,12 +1,10 @@
 import manifest from '../../public/models/manifest.json'
 
-/** One compressed GLB, as written by scripts/models.mjs. */
+/** One compressed GLB, as written by scripts/models.mjs. Real sizes live in the registry. */
 export interface ModelEntry {
   id: string
+  file: string
   url: string
-  /** Real longest side of the board in millimetres; 1 world unit = 10 mm. */
-  lengthMm: number
-  approxSize: boolean
   bytes: number
   credit: {
     title: string
@@ -18,7 +16,7 @@ export interface ModelEntry {
   }
 }
 
-export const models = manifest as ModelEntry[]
+export const models: ModelEntry[] = manifest
 
 export function model(id: string): ModelEntry {
   const m = models.find((entry) => entry.id === id)

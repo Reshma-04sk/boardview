@@ -39,7 +39,8 @@ test('boot sequence hands off to the hero, and every chapter is reachable', asyn
 
   await expect(page.getByRole('status')).toHaveCount(0, { timeout: 25_000 })
   await expect(page.getByRole('heading', { level: 1, name: 'Silicon' })).toBeVisible()
-  await expect(page.locator('canvas')).toHaveCount(1)
+  // One WebGL stage (R3F tags its canvas with data-engine); the 2D canvases are readouts.
+  await expect(page.locator('canvas[data-engine]')).toHaveCount(1)
 
   for (const id of CHAPTERS) {
     await page.evaluate((target) => document.getElementById(target)?.scrollIntoView(), id)
@@ -47,6 +48,7 @@ test('boot sequence hands off to the hero, and every chapter is reachable', asyn
   }
 
   await expect(page.getByText(/by GameDevGiant/)).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Explore' }).first()).toBeVisible()
   expect(errors, errors.join('\n')).toEqual([])
 })
 

@@ -18,6 +18,8 @@ export interface UiState {
   menuOpen: boolean
   /** Section id the page-transition curtain is travelling to, or null. */
   transitionTo: string | null
+  /** Chapter 03: hold the Pi Zero in x-ray (wireframe) mode. */
+  xray: boolean
 }
 
 let state: UiState = {
@@ -29,6 +31,7 @@ let state: UiState = {
   booted: false,
   menuOpen: false,
   transitionTo: null,
+  xray: false,
 }
 
 const listeners = new Set<() => void>()

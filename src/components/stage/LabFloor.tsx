@@ -73,8 +73,10 @@ export function LabFloor({ y = -4 }: { y?: number }) {
             vec2 p = vWorld.xz;
             float minor = gridLine(p, 1.0, 1.0) * 0.1;
             float major = gridLine(p, 10.0, 1.2) * 0.28;
+            // Fade with distance from the camera (not the origin), so every station gets a floor.
             float dist = length(p);
-            float fade = 1.0 - smoothstep(uFade * 0.25, uFade, dist);
+            float camDist = length(p - cameraPosition.xz);
+            float fade = 1.0 - smoothstep(uFade * 0.25, uFade, camDist);
             // Scan ring: a thin copper band at radius uScan, with a soft trailing glow.
             float ring = smoothstep(1.2, 0.0, abs(dist - uScan)) * (1.0 - smoothstep(0.0, uFade, uScan));
             float flow = pulses(p) * uFlow * (1.0 - smoothstep(6.0, 45.0, dist));
@@ -107,7 +109,7 @@ export function LabFloor({ y = -4 }: { y?: number }) {
       material={material}
       frustumCulled={false}
     >
-      <planeGeometry args={[400, 400]} />
+      <planeGeometry args={[700, 400]} />
     </mesh>
   )
 }

@@ -13,7 +13,38 @@ An immersive WebGL scroll story: the visitor assembles a working IoT system from
 | 5     | Polish and datasheet verification                                 | –        |
 | 6     | Performance (Lighthouse, LOD, KTX2)                               | –        |
 
-Chapters 2–10 render as labelled placeholders, so navigation, the menu and the camera path already work end to end.
+Chapters 6–10 still render as labelled placeholders, so navigation, the menu and the camera path work end to end.
+
+## Pages
+
+- `/`: the scroll story. Chapters 01–05 are built:
+  - 01 Hero: the real Pi Zero.
+  - 02 Brains: a turntable with a split-flap spec board, and the MPU/MCU software stack.
+  - 03 Teardown: an x-ray clipping-plane scan, then an explode with callouts.
+  - 04 Senses: sensors dock on a breadboard, and HC-SR04 sonar rings bounce off a wall you move by scrolling.
+  - 05 Motion: scroll drives the SG90 angle while a live PWM scope plots it, then the motor duty ramps and the relay closes.
+- `/explore`: the 3D parts library, with search, category filters and live previews for every part. One canvas draws all the previews through drei `<View>`, so they share a single WebGL context.
+- `/explore/[id]`: the inspect view, with a shared-element transition from the tile. It offers:
+  - orbit and zoom
+  - an exploded view
+  - pins linked both ways to the pinout list
+  - specs, with † on unverified values
+  - how it works, a typical circuit (netlist) and code with a copy button
+  - "pairs well with" links
+  - sources
+- `/explore/compare?a=&b=`: two boards side by side; rows that differ are marked.
+
+## Component registry
+
+`src/content/registry/` holds one `Part` object per component: specs, pinout, how it works, circuit, code, pairs-with and sources. `registry.test.ts` checks that every GLB in the manifest has an entry and that every cross-link resolves.
+
+**Adding a part:**
+
+1. Drop its `.glb` into the source folder.
+2. Run `npm run models`. It prints a clean id.
+3. Add one `Part` object to the right category file, with `model: { kind: 'glb', glb: '<id>', lengthMm }`.
+
+Parts without a GLB use `model: { kind: 'procedural', builder }`. The builders live in `src/components/parts/procedural.ts`, at real millimetre sizes, with pin meshes tagged so pin markers sit on the metal.
 
 ## Stack
 

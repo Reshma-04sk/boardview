@@ -1,5 +1,42 @@
 # Changelog
 
+## 2026-12-20: Phase 3 (parts library, registry, chapters 2–5)
+
+### Added
+
+- **Model pipeline v2.** Every GLB in the source folder is picked up automatically, given a clean kebab-case id, converted from legacy spec/gloss to metal/rough where needed, and compressed. The result is 12 models, 48 MB down to 4.47 MB. Real sizes moved into the registry.
+- **Component registry**: 28 parts across Boards, Sensors, Actuators, Displays, Comms, Passives and Power. 12 use scanned GLBs and 16 are procedural Three.js builds:
+  - resistor and capacitors
+  - LED, BC547 and NE555
+  - potentiometer and button
+  - 9 V battery and L7805
+  - HC-SR04, PIR and LDR
+  - relay and DC motor
+  - HC-05
+- **/explore**: search, category filters, an asymmetric catalogue and lazy live previews in one shared canvas.
+- **Inspect view**: a shared-element transition from the tile, plus a deep-linkable URL per part.
+- **Compare mode**, with the selection kept in the URL.
+- **Story chapters 02–05**, each with one signature moment (see README).
+- **Tests**: registry integrity, and e2e for the library, deep links, pairs-with navigation and compare, on desktop and phone.
+- `docs/SANDBOX-PLAN.md`: the plan for the "build a circuit" sandbox.
+
+### Verified against datasheet text this phase
+
+- **ESP32** (Espressif datasheet v5.3): Xtensa LX6 up to 240 MHz, 520 KB SRAM, 802.11 b/g/n, Bluetooth v4.2 BR/EDR + LE.
+- **NE555** (TI SLFS022K): the pinout, 4.5–16 V recommended supply, and T = 0.693 (Rᴀ + 2Rʙ) C. TI's product page says "5 V to 15 V"; the site uses the datasheet table.
+- **L7805** (ST L78): up to 1.5 A output, 35 V max input.
+- **HC-SR04** (ElecFreaks): 5 V, 15 mA, 2 cm – 4 m, 15°, 10 µs trigger, the pin order, and µs ÷ 58 = cm.
+- **Arduino Uno** (docs.arduino.cc): ATmega328P, 16 MHz, 14 I/O (6 PWM), 6 analog, 1 KB EEPROM.
+- **Arduino Nano**: 45 × 18 mm.
+- **Raspberry Pi Zero** (product page): 1 GHz, 512 MB, mini HDMI, micro USB OTG.
+
+Everything else is marked † in the data and in the UI until it's checked: DHT22, SG90, PIR, SSD1306, relay, BC547 and HC-05 figures, plus the Uno flash and SRAM. Those datasheets were unreachable or binary this session.
+
+### Notes
+
+- **Pin positions.** For procedural parts they come from tagged meshes, so they're exact. For GLB boards, the Pi Zero header positions are estimates, and the others list their pins without 3D markers until calibrated (see the sandbox plan).
+- **FPS in the Chrome extension window.** It showed about 1 fps because Chrome throttles `requestAnimationFrame` in a background window. A foreground Playwright Chrome measured 59–61 fps in every chapter.
+
 ## 2026-12-20: SILICON phase 2 (scaffold, preloader, hero)
 
 The repo is rebuilt from the Vite Pi Camera story into **SILICON / Hardware Explorer** on Next.js 16. The earlier site is in the git history (tag-free; see commit `d9a1a43`).

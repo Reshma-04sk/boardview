@@ -62,13 +62,11 @@ export function HeroStation({ onReady }: { onReady?: () => void }) {
   return (
     <group ref={group}>
       <group
-        scale={board.scale}
-        position={board.offset}
         onPointerOver={onOver}
         onPointerMove={onOver}
         onPointerOut={() => setUi({ hoverPart: null })}
       >
-        <primitive object={board.scene} />
+        <primitive object={board.object} />
       </group>
     </group>
   )

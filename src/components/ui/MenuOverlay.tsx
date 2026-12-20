@@ -1,6 +1,7 @@
 'use client'
 
 import { AnimatePresence, motion } from 'framer-motion'
+import Link from 'next/link'
 import { useEffect, useRef } from 'react'
 import { chapters } from '@/content/chapters'
 import { setScrollLocked } from '@/lib/scroll'
@@ -64,9 +65,16 @@ export function MenuOverlay() {
           transition={{ duration: 0.9, ease: EXPO }}
         >
           <nav aria-label="Chapters" className="grid-12">
-            <p className="label col-span-12 mb-6 text-bone-dim md:col-span-3">
-              Index / 10 chapters
-            </p>
+            <div className="col-span-12 mb-6 md:col-span-3">
+              <p className="label text-bone-dim">Index / 10 chapters</p>
+              <Link
+                href="/explore"
+                onClick={() => setUi({ menuOpen: false })}
+                className="label mt-6 inline-block border border-copper px-4 py-3 text-bone transition-colors hover:bg-copper hover:text-void"
+              >
+                Parts library →
+              </Link>
+            </div>
             <ol className="col-span-12 md:col-span-9">
               {chapters.map((c, i) => (
                 <motion.li

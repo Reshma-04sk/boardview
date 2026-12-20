@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useRef } from 'react'
 import { SplitText } from 'gsap/SplitText'
 import type { Chapter } from '@/content/chapters'
@@ -134,7 +135,7 @@ export function Hero({ chapter }: { chapter: Chapter }) {
             Scroll to assemble a working IoT system from bare silicon: four brains, six senses, four
             actuators and five radios, wired up one chapter at a time.
           </p>
-          <div className="hero-reveal invisible mt-8">
+          <div className="hero-reveal invisible mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
             <Magnetic>
               <a
                 href="#brains"
@@ -152,6 +153,13 @@ export function Hero({ chapter }: { chapter: Chapter }) {
                 </span>
               </a>
             </Magnetic>
+            <Link
+              href="/explore"
+              className="label text-bone-dim underline decoration-bone-faint underline-offset-8 transition-colors hover:text-copper"
+              onPointerEnter={() => click(0.4)}
+            >
+              <Scramble text="Or explore 28 parts" />
+            </Link>
           </div>
         </div>
       </div>

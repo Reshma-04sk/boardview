@@ -21,7 +21,10 @@ export function Hud() {
   const total = useUi((s) => s.modelsTotal)
   const readout = useRef<HTMLDListElement>(null)
   const panel = useRef<HTMLElement>(null)
-  const [hint] = useState(savedSoundPreference)
+  const [hint, setHint] = useState(false)
+  // localStorage is client-only: read it after hydration so server and client HTML match.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => setHint(savedSoundPreference()), [])
 
   useEffect(() => {
     const el = readout.current
@@ -59,11 +62,11 @@ export function Hud() {
     <aside
       ref={panel}
       data-away="1"
-      className={`group label pointer-events-none fixed bottom-5 left-[clamp(1.25rem,3.2vw,3rem)] z-40 hidden text-bone-dim transition-[opacity,translate] duration-700 ease-[var(--ease-expo)] data-[away=1]:translate-y-4 data-[away=1]:opacity-0 md:block ${
+      className={`group label pointer-events-none fixed inset-x-0 bottom-0 z-40 hidden items-center gap-6 border-t border-bone-faint bg-void/70 px-[clamp(1.25rem,3.2vw,3rem)] py-2 text-bone-dim backdrop-blur-sm transition-[opacity,translate] duration-700 ease-[var(--ease-expo)] data-[away=1]:translate-y-full data-[away=1]:opacity-0 md:flex ${
         booted ? 'opacity-100' : 'opacity-0'
       }`}
     >
-      <p className="mb-2 flex items-center gap-2 text-bone" aria-hidden="true">
+      <p className="flex items-center gap-2 text-bone" aria-hidden="true">
         <span className="relative inline-flex size-1.5">
           <span className="absolute inset-0 animate-ping rounded-full bg-mask-glow opacity-60 motion-reduce:hidden" />
           <span className="relative size-1.5 rounded-full bg-mask-glow" />
@@ -72,7 +75,7 @@ export function Hud() {
       </p>
       <dl
         ref={readout}
-        className="grid grid-cols-[4.5rem_auto] gap-x-2 gap-y-0.5 tabular-nums"
+        className="flex flex-1 items-baseline gap-x-2 tabular-nums [&>dd]:mr-4 [&>dd]:text-bone"
         aria-hidden="true"
       >
         <dt>Fps</dt>
@@ -92,7 +95,7 @@ export function Hud() {
       </dl>
       <button
         type="button"
-        className="label pointer-events-auto mt-3 flex group-data-[away=1]:pointer-events-none items-center gap-2 text-bone hover:text-copper"
+        className="label pointer-events-auto flex group-data-[away=1]:pointer-events-none items-center gap-2 text-bone hover:text-copper"
         aria-pressed={soundOn}
         title={hint && !soundOn ? 'Sound was on last visit' : undefined}
         onClick={() => {

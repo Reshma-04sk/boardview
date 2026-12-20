@@ -14,8 +14,13 @@ import { ACESFilmicToneMapping, SRGBColorSpace, Vector2 } from 'three'
 import { isMobile } from '@/lib/motion'
 import { setUi } from '@/lib/store'
 import { CameraRig } from './CameraRig'
+import { stagePortal } from './portal'
 import { LabFloor } from './LabFloor'
+import { BrainsStation } from './stations/BrainsStation'
 import { HeroStation } from './stations/HeroStation'
+import { MotionStation } from './stations/MotionStation'
+import { SensesStation } from './stations/SensesStation'
+import { TeardownStation } from './stations/TeardownStation'
 
 const VOID = '#07090a'
 const COPPER = '#e0874b'
@@ -41,7 +46,7 @@ export default function Stage({ onReady }: { onReady: () => void }) {
 
   return (
     <SceneBoundary onError={onReady}>
-      <div className="fixed inset-0 -z-0" aria-hidden="true">
+      <div ref={stagePortal} className="fixed inset-0 -z-0" aria-hidden="true">
         <Canvas
           dpr={mobile ? [1, 1.5] : [1, 2]}
           camera={{ position: [0, 6, 60], fov: 22, near: 0.5, far: 400 }}
@@ -52,6 +57,7 @@ export default function Stage({ onReady }: { onReady: () => void }) {
             gl.toneMapping = ACESFilmicToneMapping
             gl.toneMappingExposure = 1.05
             gl.outputColorSpace = SRGBColorSpace
+            gl.localClippingEnabled = true // chapter 03 x-ray scan
           }}
         >
           <color attach="background" args={[VOID]} />
@@ -92,6 +98,19 @@ export default function Stage({ onReady }: { onReady: () => void }) {
           <LabFloor />
           <Suspense fallback={null}>
             <HeroStation onReady={onReady} />
+          </Suspense>
+          {/* Chapters 02–05. Each suspends separately so the hero never waits for them. */}
+          <Suspense fallback={null}>
+            <BrainsStation />
+          </Suspense>
+          <Suspense fallback={null}>
+            <TeardownStation />
+          </Suspense>
+          <Suspense fallback={null}>
+            <SensesStation />
+          </Suspense>
+          <Suspense fallback={null}>
+            <MotionStation />
           </Suspense>
 
           {/* Dust in the lamp light: gives a palm-sized board a sense of scale. */}

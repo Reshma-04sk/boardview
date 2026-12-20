@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { chapters } from '@/content/chapters'
 import { gsap, scrollState } from '@/lib/scroll'
@@ -51,7 +52,13 @@ export function Nav() {
           />
           <Scramble text={current.title} trigger="change" />
         </p>
-        <div className="col-span-6 flex justify-end md:col-span-3">
+        <div className="col-span-6 flex items-center justify-end gap-6 md:col-span-3">
+          <Link
+            href="/explore"
+            className="label py-2 text-bone-dim transition-colors hover:text-copper"
+          >
+            <Scramble text="Explore" />
+          </Link>
           <button
             type="button"
             className="label group flex items-center gap-3 py-2"

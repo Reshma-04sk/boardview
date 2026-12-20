@@ -510,13 +510,30 @@
 
 /* ---------- Phones ---------- */
 @media (max-width: 767px) {
+  /* The board takes the top half; the copy sits on the bottom half. */
   .hero {
     justify-content: flex-end;
-    padding-bottom: 7rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .hero__inner {
+    gap: 1.1rem;
+  }
+
+  .hero__title {
+    font-size: clamp(2.4rem, 11vw, 3.2rem);
+  }
+
+  .hero .lede {
+    font-size: 0.95rem;
   }
 
   .hero__meta {
-    bottom: 1.5rem;
+    display: none;
+  }
+
+  .outro {
+    padding-top: 52vh;
   }
 
   .scroll-cue {
@@ -547,11 +564,8 @@
     backdrop-filter: blur(12px);
   }
 
-  .layer {
-    padding: 0.5rem 0;
-  }
-
-  .layer em {
+  /* On phones the 3D labels name the parts, so the legend keeps only its heading. */
+  .layers {
     display: none;
   }
 

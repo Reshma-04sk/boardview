@@ -8,7 +8,12 @@ export default defineConfig({
     baseURL: 'http://localhost:4173',
     trace: 'on-first-retry',
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  // Installed Chrome (not the bundled headless shell): it gets real GPU WebGL. Software WebGL
+  // renders the postprocessed scene too slowly for the preloader to hand off in time.
+  projects: [
+    { name: 'desktop', use: { ...devices['Desktop Chrome'], channel: 'chrome' } },
+    { name: 'phone', use: { ...devices['Pixel 7'], channel: 'chrome' } },
+  ],
   webServer: {
     command: 'npm run build && npm run preview -- --port 4173 --strictPort',
     url: 'http://localhost:4173',

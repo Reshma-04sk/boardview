@@ -101,7 +101,7 @@ export function PiCamera({ onReady }: { onReady?: () => void }) {
     if (import.meta.env.DEV) (window as unknown as { __model: Object3D }).__model = scene
   }, [scene])
 
-  useFrame((_, rawDt) => {
+  useFrame(({ size }, rawDt) => {
     const dt = Math.min(rawDt, 1 / 20) // avoid a jump after a tab switch
     const pose = currentPose()
     const l = live.current
@@ -112,9 +112,14 @@ export function PiCamera({ onReady }: { onReady?: () => void }) {
       damp(l.rot.y, pose.rot[1], 3, dt),
       damp(l.rot.z, pose.rot[2], 3, dt),
     )
+    // Portrait screens stack text under the model instead of beside it: pull the board
+    // toward the centre line and lift it into the upper half of the frame.
+    const portrait = size.width < size.height
+    const offX = portrait ? pose.offset[0] * 0.12 : pose.offset[0]
+    const offY = portrait ? pose.offset[1] + 1.0 : pose.offset[1]
     l.off.set(
-      damp(l.off.x, pose.offset[0], 3, dt),
-      damp(l.off.y, pose.offset[1], 3, dt),
+      damp(l.off.x, offX, 3, dt),
+      damp(l.off.y, offY, 3, dt),
       damp(l.off.z, pose.offset[2], 3, dt),
     )
     l.intro = damp(l.intro, scrollState.intro, 2.2, dt)

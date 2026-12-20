@@ -82,20 +82,20 @@ export const KEYFRAMES: Keyframe[] = [
   k(1.8, { cam: [0, 0.3, 5.4], rot: [-0.25, -1.05, 0], offset: [1.0, 0, 0], rim: 1 }),
   k(1.95, { cam: [0, 0.3, 5.4], rot: [-0.25, -1.2, 0], offset: [1.0, 0, 0], rim: 1 }),
   // Teardown: side-on, model on the left, then pull the layers apart along the lens axis.
-  k(2.05, { cam: [0, 0.3, 8], rot: [-0.15, 0.85, 0], offset: [-1.7, -0.1, 0], rim: 0.55 }),
+  k(2.05, { cam: [0, 0.3, 8], rot: [-0.15, 0.85, 0], offset: [-1.7, -0.1, 0], rim: 0.15 }),
   k(2.75, {
     cam: [0, 0.5, 8.4],
     rot: [-0.2, 1.0, 0],
     offset: [-2.0, -0.1, 0],
     explode: 1,
-    rim: 0.55,
+    rim: 0.15,
   }),
   k(2.95, {
     cam: [0, 0.5, 8.4],
     rot: [-0.2, 1.08, 0],
     offset: [-2.0, -0.1, 0],
     explode: 1,
-    rim: 0.55,
+    rim: 0.15,
   }),
   // Gallery: reassemble and recede behind the horizontal cards.
   k(3.2, {

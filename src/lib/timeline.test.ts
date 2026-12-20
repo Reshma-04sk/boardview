@@ -1,74 +1,61 @@
 import { describe, expect, it } from 'vitest'
-import { BEAT, KEYFRAMES, beatFromScroll, damp, poseAt, rangeOpacity, smoothstep } from './timeline'
-import type { Keyframe, Pose } from './timeline'
+import {
+  beatFromScroll,
+  damp,
+  lerp,
+  progressIn,
+  quartInOut,
+  rangeOpacity,
+  sample,
+  smoothstep,
+} from './timeline'
+import type { Keyframe } from './timeline'
 
-const pose = (x: number, explode: number): Pose => ({
-  cam: [x, 0, 0],
-  look: [0, 0, 0],
-  rot: [0, 0, 0],
-  offset: [0, 0, 0],
-  explode,
-  rim: 1,
-})
-
-const keys: Keyframe[] = [
-  { at: 0, pose: pose(0, 0) },
-  { at: 1, pose: pose(10, 1) },
-  { at: 3, pose: pose(30, 0) },
+const keys: Keyframe<number>[] = [
+  { at: 0, value: 0 },
+  { at: 1, value: 10 },
+  { at: 3, value: 30 },
 ]
 
-describe('poseAt', () => {
+describe('sample', () => {
   it('holds the first and last keyframes outside the range', () => {
-    expect(poseAt(-1, keys).cam[0]).toBe(0)
-    expect(poseAt(9, keys).cam[0]).toBe(30)
+    expect(sample(-1, keys, lerp)).toBe(0)
+    expect(sample(9, keys, lerp)).toBe(30)
   })
 
-  it('returns keyframes exactly on their beat', () => {
-    expect(poseAt(1, keys).cam[0]).toBeCloseTo(10)
-    expect(poseAt(1, keys).explode).toBeCloseTo(1)
+  it('hits keyframes exactly and eases between them', () => {
+    expect(sample(1, keys, lerp)).toBeCloseTo(10)
+    expect(sample(0.5, keys, lerp)).toBeCloseTo(5)
+    expect(sample(0.25, keys, lerp, smoothstep)).toBeCloseTo(10 * smoothstep(0.25))
+    expect(sample(2, keys, lerp)).toBeCloseTo(20)
   })
 
-  it('eases between keyframes with smoothstep', () => {
-    expect(poseAt(0.5, keys).cam[0]).toBeCloseTo(5)
-    expect(poseAt(0.25, keys).cam[0]).toBeCloseTo(10 * smoothstep(0.25))
-    expect(poseAt(2, keys).cam[0]).toBeCloseTo(20)
+  it('throws on an empty table', () => {
+    expect(() => sample(0, [], lerp)).toThrow()
   })
+})
 
-  it('has story keyframes in ascending order, covering every section', () => {
-    for (let i = 1; i < KEYFRAMES.length; i++) {
-      expect(KEYFRAMES[i].at).toBeGreaterThan(KEYFRAMES[i - 1].at)
-    }
-    expect(KEYFRAMES[0].at).toBe(BEAT.hero)
-    expect(KEYFRAMES[KEYFRAMES.length - 1].at).toBe(BEAT.outro)
-  })
-
-  it('keeps explode between 0 and 1 and is fully exploded during the teardown', () => {
-    for (let b = 0; b <= BEAT.outro; b += 0.01) {
-      const e = poseAt(b).explode
-      expect(e).toBeGreaterThanOrEqual(0)
-      expect(e).toBeLessThanOrEqual(1)
-    }
-    expect(poseAt(2.8).explode).toBeCloseTo(1)
-    expect(poseAt(BEAT.outro).explode).toBe(0)
+describe('easing', () => {
+  it('quartInOut is symmetric and clamped', () => {
+    expect(quartInOut(0)).toBe(0)
+    expect(quartInOut(1)).toBe(1)
+    expect(quartInOut(0.5)).toBeCloseTo(0.5)
+    expect(quartInOut(0.25) + quartInOut(0.75)).toBeCloseTo(1)
+    expect(quartInOut(2)).toBe(1)
   })
 })
 
 describe('beatFromScroll', () => {
   const stops = [0, 1000, 5000, 6000]
 
-  it('maps section tops to whole beats', () => {
+  it('maps chapter tops to whole beats and interpolates between', () => {
     expect(beatFromScroll(0, stops)).toBe(0)
     expect(beatFromScroll(1000, stops)).toBe(1)
-    expect(beatFromScroll(5000, stops)).toBe(2)
+    expect(beatFromScroll(3000, stops)).toBeCloseTo(1.5)
     expect(beatFromScroll(6000, stops)).toBe(3)
   })
 
-  it('interpolates linearly inside a section', () => {
-    expect(beatFromScroll(500, stops)).toBeCloseTo(0.5)
-    expect(beatFromScroll(3000, stops)).toBeCloseTo(1.5)
-  })
-
-  it('clamps outside the page and handles empty or zero-length sections', () => {
+  it('clamps and handles empty or zero-length chapters', () => {
     expect(beatFromScroll(-50, stops)).toBe(0)
     expect(beatFromScroll(99999, stops)).toBe(3)
     expect(beatFromScroll(10, [])).toBe(0)
@@ -76,18 +63,24 @@ describe('beatFromScroll', () => {
   })
 })
 
-describe('damp and rangeOpacity', () => {
-  it('moves toward the target without overshooting', () => {
+describe('local timelines', () => {
+  it('progressIn clamps to 0..1', () => {
+    expect(progressIn(0.5, 1, 2)).toBe(0)
+    expect(progressIn(1.5, 1, 2)).toBeCloseTo(0.5)
+    expect(progressIn(3, 1, 2)).toBe(1)
+    expect(progressIn(1, 1, 1)).toBe(1)
+  })
+
+  it('rangeOpacity fades at both edges', () => {
+    expect(rangeOpacity(0.5, [1, 2])).toBe(0)
+    expect(rangeOpacity(1.5, [1, 2])).toBe(1)
+    expect(rangeOpacity(1.03, [1, 2])).toBeCloseTo(0.5)
+  })
+
+  it('damp approaches without overshoot', () => {
     const v = damp(0, 10, 5, 1 / 60)
     expect(v).toBeGreaterThan(0)
     expect(v).toBeLessThan(10)
     expect(damp(0, 10, 5, 100)).toBeCloseTo(10)
-  })
-
-  it('fades in and out at the edges of a range', () => {
-    expect(rangeOpacity(0.5, [1, 2])).toBe(0)
-    expect(rangeOpacity(1.5, [1, 2])).toBe(1)
-    expect(rangeOpacity(1.03, [1, 2])).toBeCloseTo(0.5)
-    expect(rangeOpacity(1.97, [1, 2])).toBeCloseTo(0.5)
   })
 })

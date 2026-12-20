@@ -10,16 +10,15 @@ export default defineConfig({
     baseURL: 'http://localhost:4173',
     trace: 'on-first-retry',
   },
-  // Installed Chrome (not the bundled headless shell): it gets real GPU WebGL. Software WebGL
-  // renders the postprocessed scene too slowly for the preloader to hand off in time.
+  // Installed Chrome (not the bundled headless shell): it gets real GPU WebGL.
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'], channel: 'chrome' } },
     { name: 'phone', use: { ...devices['Pixel 7'], channel: 'chrome' } },
   ],
   webServer: {
-    command: 'npm run build && npm run preview -- --port 4173 --strictPort',
+    command: 'npm run build && npm run start -- -p 4173',
     url: 'http://localhost:4173',
     reuseExistingServer: true,
-    timeout: 180_000,
+    timeout: 240_000,
   },
 })

@@ -1,7 +1,0 @@
-/*
- * Styles are split by layer. Order matters: tokens → base → ui → sections.
- */
-@import './styles/tokens.css';
-@import './styles/base.css';
-@import './styles/ui.css';
-@import './styles/sections.css';

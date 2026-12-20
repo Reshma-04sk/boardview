@@ -1,0 +1,217 @@
+@import 'tailwindcss';
+
+/*
+ * SILICON design tokens. Three colours and one accent; everything else is a tint.
+ *   void   #07090A  background
+ *   bone   #E7E4DA  text
+ *   mask   #1F5A40  PCB solder-mask green: grids, schematics, scope traces
+ *   copper #E0874B  accent: current, CTAs, active state
+ */
+@theme {
+  --color-void: #07090a;
+  --color-bone: #e7e4da;
+  --color-mask: #1f5a40;
+  --color-copper: #e0874b;
+  --color-bone-dim: rgb(231 228 218 / 0.55);
+  --color-bone-faint: rgb(231 228 218 / 0.12);
+  --color-mask-glow: #3f9e72;
+
+  --font-display: var(--font-archivo), 'Archivo', system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Strict type scale (rem): 0.6875 / 0.8125 / 1 / 1.25 / 2 / 3.5 / 6 / hero clamp. */
+  --text-micro: 0.6875rem;
+  --text-small: 0.8125rem;
+  --text-base: 1rem;
+  --text-lead: 1.25rem;
+  --text-h3: 2rem;
+  --text-h2: 3.5rem;
+  --text-h1: 6rem;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-void);
+    color: var(--color-bone);
+    font-family: var(--font-mono);
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-width: 320px;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-copper);
+    color: var(--color-void);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-copper);
+    outline-offset: 4px;
+  }
+}
+
+@layer components {
+  /* Wide display face: Archivo at 125% width reads like an engineered extended grotesk. */
+  .display {
+    font-family: var(--font-display);
+    font-stretch: 125%;
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    line-height: 0.86;
+    text-transform: uppercase;
+  }
+
+  .label {
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* 12-column asymmetric grid with a fixed gutter. */
+  .grid-12 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(0.75rem, 1.6vw, 1.5rem);
+    padding-inline: clamp(1.25rem, 3.2vw, 3rem);
+  }
+
+  /* Blueprint grid: 8 px minor and 64 px major lines in mask green. */
+  .blueprint {
+    background-image:
+      linear-gradient(rgb(31 90 64 / 0.22) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(31 90 64 / 0.22) 1px, transparent 1px),
+      linear-gradient(rgb(31 90 64 / 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(31 90 64 / 0.08) 1px, transparent 1px);
+    background-size:
+      64px 64px,
+      64px 64px,
+      8px 8px,
+      8px 8px;
+  }
+
+  /* Per-character masks for kinetic type (SplitText adds .char inside .char-mask). */
+  .char-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.06em;
+  }
+}
+
+/* Film grain: an SVG noise tile shifted in steps so it reads as grain, not motion. */
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1s steps(6) infinite;
+}
+
+@keyframes grain {
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-3%, 2%);
+  }
+  40% {
+    transform: translate(2%, -4%);
+  }
+  60% {
+    transform: translate(-4%, -2%);
+  }
+  80% {
+    transform: translate(3%, 4%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+/* The custom cursor replaces the system one only on fine pointers (set by Cursor.tsx). */
+.has-cursor,
+.has-cursor a,
+.has-cursor button {
+  cursor: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain {
+    animation: none;
+  }
+}
+
+/* ---------- Cursor ring / reticle ---------- */
+.cursor-ring {
+  display: none;
+}
+
+.has-cursor .cursor-ring {
+  display: block;
+}
+
+.cursor-ring__box {
+  position: absolute;
+  left: -16px;
+  top: -16px;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgb(231 228 218 / 0.35);
+  border-radius: 50%;
+  transition:
+    width 0.18s var(--ease-expo),
+    height 0.18s var(--ease-expo),
+    left 0.18s var(--ease-expo),
+    top 0.18s var(--ease-expo),
+    border-radius 0.18s var(--ease-expo),
+    border-color 0.18s;
+}
+
+.cursor-ring.is-link .cursor-ring__box {
+  left: -26px;
+  top: -26px;
+  width: 52px;
+  height: 52px;
+  border-color: var(--color-copper);
+}
+
+/* Over a 3D part: square reticle with corner brackets drawn by the border, label to the right. */
+.cursor-ring.is-part .cursor-ring__box {
+  left: -22px;
+  top: -22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 0;
+  border-color: var(--color-copper);
+  -webkit-mask: conic-gradient(at 10px 10px, #0000 75%, #000 0) 0 0 / calc(100% - 10px)
+    calc(100% - 10px);
+  mask: conic-gradient(at 10px 10px, #0000 75%, #000 0) 0 0 / calc(100% - 10px) calc(100% - 10px);
+}
+
+.cursor-ring__label {
+  position: absolute;
+  left: 30px;
+  top: -6px;
+  white-space: nowrap;
+  color: var(--color-copper);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 0.18s,
+    transform 0.18s var(--ease-expo);
+}
+
+.cursor-ring.is-part .cursor-ring__label {
+  opacity: 1;
+  transform: none;
+}

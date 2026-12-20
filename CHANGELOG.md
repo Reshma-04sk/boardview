@@ -1,61 +1,39 @@
-# Changelog and project notes
+# Changelog
 
-## 2026-12-20: Scroll story redesign
+## 2026-12-20: SILICON phase 2 (scaffold, preloader, hero)
 
-The component explorer is replaced by a single cinematic scroll story about the Raspberry Pi Camera Module v2.1.
+The repo is rebuilt from the Vite Pi Camera story into **SILICON / Hardware Explorer** on Next.js 16. The earlier site is in the git history (tag-free; see commit `d9a1a43`).
 
 ### Added
 
-- The Pi Camera v2.1 GLB (CC BY 4.0, F2A on Sketchfab), compressed from 17 MB to 1.9 MB. The node tree is kept so parts can be animated by name.
-- One fixed WebGL stage:
-  - studio lighting from Lightformers, so nothing loads from another site
-  - bloom, vignette and grain
-  - floating dust
-- A scroll engine. Lenis and ScrollTrigger share the GSAP ticker. A beat tracker maps the scroll position to keyframed 3D poses, and those poses are unit tested.
-- The sections:
-  - Hero: SplitText reveal
-  - Specs: pinned, three steps
-  - Teardown: exploded view with 3D-anchored labels
-  - Gallery: horizontal track whose cards skew with scroll velocity
-  - Columns: opposing parallax
-  - Numbers: counters, and a marquee that follows scroll velocity
-  - Outro: CC BY credits
-- UI:
-  - preloader
-  - custom cursor with magnetic buttons
-  - progress rail
-  - header that hides on scroll
-- Mobile and reduced-motion fallbacks.
-- Playwright smoke tests on desktop and phone.
+- A Next.js App Router scaffold with Tailwind v4 design tokens: Void, Bone, Mask and Copper; Archivo Expanded and JetBrains Mono; a strict type scale and a 12-column grid.
+- A model pipeline (`scripts/models.mjs`) and manifest for 6 CC BY 4.0 GLBs: 26 MB down to 2.75 MB. The credits are read from each file's embedded metadata.
+- A preloader. A schematic draws itself to the real load %, then a boot log is typed out and a curtain lifts.
+- The hero:
+  - the real Pi Zero under a copper rim light
+  - a kinetic "SILICON" headline, with SplitText char masks, pointer repulsion and a scrubbed exit
+  - a magnetic CTA with text scramble
+  - a portrait composition for phones
+- The lab floor shader: a blueprint grid, a boot scan ring, and copper current pulses running out along the traces.
+- The chrome:
+  - a sticky nav whose chapter name decodes on change
+  - a full-screen menu with a focus trap
+  - a page-transition curtain
+  - a system-status HUD
+  - a square-wave signal progress rail
+  - a crosshair cursor that becomes a part-name reticle over 3D parts
+  - grain
+  - WebAudio hum and relay clicks, off by default
+- Server-rendered chapter shells for 2–10, and a credits footer generated from the manifest.
+- Tests: Vitest (beats, easing, camera path), and Playwright on desktop and phone (boot, chapters, menu jump, reduced motion, clean console).
 
-### Removed
+### Verification to do
 
-- The six-component explorer, the pin panel, the component JSON, the loader and the Blender placeholder models.
+- Pi Zero figures on the hero (BCM2835, 1 GHz single core, 512 MB, 65 × 30 mm) come from the official product page, but haven't been re-checked word for word yet. The Raspberry Pi site blocks automated fetches. See `src/content/sources.ts`.
+- The ESP32 and Nano servo-shield board sizes in the model pipeline are approximate (`approxSize: true`), because the exact variant modelled is unknown.
+- Personal links in `src/content/profile.ts` are placeholders.
 
-### Specifications: verification status
+### Notes
 
-The figures on the page come from the Camera Module 2 column of the hardware specification table in the Raspberry Pi camera documentation (<https://www.raspberrypi.com/documentation/accessories/camera.html#hardware-specification>). The site blocks automated fetches, so the table was read through a summarising fetch tool, not word for word.
-
-**TODO:** check these against the live table before publishing:
-
-- Size: about 25 × 24 × 9 mm
-- Weight: 3 g
-- Still resolution: 8 MP
-- Video modes: 1080p47, 1640 × 1232p41 and 640 × 480p206
-- Sensor: Sony IMX219, 3280 × 2464
-- Image area: 3.68 × 2.76 mm
-- Pixel size: 1.12 µm
-- Optical size: 1/4"
-- Focus: adjustable
-- Focal length: 3.04 mm
-- Field of view: 62.2° horizontal and 48.8° vertical
-- Aperture: F2.0
-
-**Also check:** the summary said the table lists a Sony IMX355 sensor for units made from November 2026. The page shows IMX219, which matches the modelled v2.1 board. If the IMX355 note is real, mention it.
-
-The page also says the board uses MIPI CSI-2 and that the NoIR variant has no IR filter. Both are general Raspberry Pi facts, not taken from the table.
-
-### Open items
-
-- Add the direct Sketchfab URL of the model to the footer and to `public/models/LICENSES.md`. It was not recorded when the file was downloaded.
-- In dev only, React StrictMode logs "Attempted to synchronously unmount a root" from drei `<Html>` labels on phone viewports. The production build logs nothing; the e2e tests check this.
+- KTX2 textures need `toktx`, which isn't installed, so textures are WebP for now. Phase 6 revisits this.
+- Resolved from the earlier site: the Pi Cam v2.1 Sketchfab URL is now known (it's in the GLB metadata) and is in the credits.

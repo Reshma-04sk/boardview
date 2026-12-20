@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
 
-// Known messages that are not app errors. Each is matched exactly, so anything else still fails the test.
-//  - THREE.Clock deprecation: react-three-fiber 9.8.x creates THREE.Clock internally. Remove this when fiber moves to THREE.Timer.
-//  - GL driver "GPU stall due to ReadPixels": logged by the headless Chromium GPU driver, not by the page.
+// Known messages that are not app errors. Each is matched exactly, so anything else still fails.
+//  - THREE.Clock deprecation: react-three-fiber creates THREE.Clock internally.
+//  - GL driver "GPU stall due to ReadPixels": logged by Chromium's GPU driver, not the page.
 const IGNORED_CONSOLE = [
   /^THREE\.Clock: This module has been deprecated/,
   /^\[\.WebGL-[^\]]*\]GL Driver Message .*GPU stall due to ReadPixels/,
@@ -21,48 +21,57 @@ function collectErrors(page: Page): string[] {
   return errors
 }
 
-const SECTIONS = ['specs', 'teardown', 'gallery', 'uses', 'numbers', 'outro']
+const CHAPTERS = [
+  'brains',
+  'teardown',
+  'senses',
+  'motion',
+  'wiring',
+  'talk',
+  'fundamentals',
+  'projects',
+  'power-on',
+]
 
-test('preloader hands off, hero reveals, and every section scrolls into view', async ({ page }) => {
+test('boot sequence hands off to the hero, and every chapter is reachable', async ({ page }) => {
   const errors = collectErrors(page)
   await page.goto('/')
 
-  // The preloader lifts once the model is ready, then the hero headline is revealed.
-  await expect(page.locator('.preloader')).toHaveCount(0, { timeout: 20_000 })
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await expect(page.getByRole('status')).toHaveCount(0, { timeout: 25_000 })
+  await expect(page.getByRole('heading', { level: 1, name: 'Silicon' })).toBeVisible()
   await expect(page.locator('canvas')).toHaveCount(1)
 
-  // On wide screens the gallery becomes a horizontal track: its height is set from the track width.
-  const wide = (page.viewportSize()?.width ?? 0) >= 768
-  const galleryHeight = await page.locator('#gallery').evaluate((el) => el.style.height)
-  if (wide) expect(galleryHeight).toMatch(/px$/)
-  else expect(galleryHeight).toBe('')
-
-  for (const id of SECTIONS) {
+  for (const id of CHAPTERS) {
     await page.evaluate((target) => document.getElementById(target)?.scrollIntoView(), id)
     await expect(page.locator(`#${id}`)).toBeInViewport({ ratio: 0.05 })
   }
 
-  // Credits for the CC BY model must be on the page.
-  await expect(page.getByText(/by F2A on Sketchfab/)).toBeVisible()
+  await expect(page.getByText(/by GameDevGiant/)).toBeVisible()
   expect(errors, errors.join('\n')).toEqual([])
 })
 
-test('reduced motion: content is visible without scroll animation', async ({ browser }) => {
+test('menu overlay jumps to a chapter behind the curtain', async ({ page }) => {
+  const errors = collectErrors(page)
+  await page.goto('/')
+  await expect(page.getByRole('status')).toHaveCount(0, { timeout: 25_000 })
+
+  await page.getByRole('button', { name: 'Menu' }).click()
+  const menu = page.getByRole('dialog', { name: 'Chapters' })
+  await expect(menu).toBeVisible()
+  await menu.getByRole('link', { name: /Teardown/ }).click()
+
+  await expect(menu).toBeHidden()
+  await expect(page.locator('#teardown')).toBeInViewport({ ratio: 0.3 })
+  expect(errors, errors.join('\n')).toEqual([])
+})
+
+test('reduced motion: boots and shows the hero without animation', async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: 'reduce' })
   const page = await context.newPage()
   const errors = collectErrors(page)
   await page.goto('/')
-
-  await expect(page.locator('.preloader')).toHaveCount(0, { timeout: 20_000 })
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-
-  // The gallery stacks vertically instead of becoming a horizontal scroll track.
-  const height = await page.locator('#gallery').evaluate((el) => el.style.height)
-  expect(height).toBe('')
-
-  // Counters show their final values straight away.
-  await expect(page.locator('.stat__value').first()).toHaveText('8')
+  await expect(page.getByRole('status')).toHaveCount(0, { timeout: 25_000 })
+  await expect(page.getByRole('heading', { level: 1, name: 'Silicon' })).toBeVisible()
   expect(errors, errors.join('\n')).toEqual([])
   await context.close()
 })

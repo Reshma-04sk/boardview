@@ -125,16 +125,14 @@ export function Projects({ chapter }: { chapter: Chapter }) {
                     </li>
                   ))}
                 </ul>
-                <p className="label mt-auto pt-5 text-bone-dim">
-                  Repo{' '}
-                  {p.repo.startsWith('[') ? (
-                    <span className="text-bone-dim/70">{p.repo}</span>
-                  ) : (
-                    <a href={p.repo} className="text-bone hover:text-copper">
-                      {p.repo} ↗
-                    </a>
-                  )}
-                </p>
+                {p.repo && (
+                  <a
+                    href={p.repo}
+                    className="label mt-auto pt-5 text-bone transition-colors duration-150 hover:text-copper"
+                  >
+                    Source ↗
+                  </a>
+                )}
               </article>
             </TiltCard>
           )

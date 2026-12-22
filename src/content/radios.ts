@@ -30,7 +30,7 @@ export const RADIOS: Radio[] = [
     protocol: 'ISO 14443 A',
     bus: 'SPI',
     role: 'Card at a few cm',
-    unverified: true,
+    unverified: false,
   },
   {
     id: 'lora-sx1278',
@@ -47,11 +47,11 @@ export const RADIOS: Radio[] = [
     name: 'NEO-6M',
     mhz: 1575.42,
     band: 'GPS L1',
-    protocol: 'NMEA out',
+    protocol: 'NMEA 0183 out',
     bus: 'UART',
     role: 'Receive only',
     receiveOnly: true,
-    unverified: true,
+    unverified: false,
   },
   {
     id: 'hc-05',
@@ -71,7 +71,7 @@ export const RADIOS: Radio[] = [
     protocol: 'Proprietary packets',
     bus: 'SPI',
     role: 'Board ↔ board',
-    unverified: true,
+    unverified: false,
   },
 ]
 

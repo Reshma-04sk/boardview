@@ -11,14 +11,13 @@ import { Magnetic } from '../ui/Magnetic'
 
 const RAILS = ['VIN 9 V', '5V', '3V3', 'GND', 'TX/RX', 'SPI', 'I²C', 'PWM']
 
+/** Only links that are set; the GitHub profile always is. */
 const LINKS: { label: string; href: string }[] = [
   { label: 'GitHub', href: profile.github },
-  { label: 'LinkedIn', href: profile.linkedin },
-  { label: 'Resume', href: profile.resume },
-  {
-    label: 'Email',
-    href: profile.email.startsWith('[') ? profile.email : `mailto:${profile.email}`,
-  },
+  { label: 'Source', href: profile.repo },
+  ...(profile.linkedin ? [{ label: 'LinkedIn', href: profile.linkedin }] : []),
+  ...(profile.resume ? [{ label: 'Resume', href: profile.resume }] : []),
+  ...(profile.email ? [{ label: 'Email', href: `mailto:${profile.email}` }] : []),
 ]
 
 /**
@@ -108,28 +107,25 @@ export function Outro({ chapter }: { chapter: Chapter }) {
         </p>
 
         <div className="mt-8 border-t border-bone-faint px-6 pt-6">
-          <p className="display text-[clamp(1.5rem,3vw,2.25rem)]">{profile.name}</p>
+          <p className="label text-bone-dim">Built by</p>
+          <a
+            href={profile.github}
+            className="display mt-2 inline-block text-[clamp(1.5rem,3vw,2.25rem)] normal-case transition-colors duration-150 hover:text-copper"
+          >
+            @{profile.handle}
+          </a>
           <p className="label mt-2 text-bone-dim">{profile.role}</p>
           <ul className="mt-6 flex flex-wrap justify-center gap-3">
             {LINKS.map((l) => (
               <li key={l.label}>
-                {l.href.startsWith('[') ? (
-                  <span
-                    className="label inline-block border border-dashed border-bone-faint px-4 py-2.5 text-bone-dim"
-                    title={l.href}
+                <Magnetic>
+                  <a
+                    href={l.href}
+                    className="label inline-block border border-bone-faint px-4 py-2.5 text-bone transition-colors duration-150 hover:border-copper hover:text-copper"
                   >
-                    {l.label} · soon
-                  </span>
-                ) : (
-                  <Magnetic>
-                    <a
-                      href={l.href}
-                      className="label inline-block border border-bone-faint px-4 py-2.5 text-bone transition-colors duration-150 hover:border-copper hover:text-copper"
-                    >
-                      {l.label} ↗
-                    </a>
-                  </Magnetic>
-                )}
+                    {l.label} ↗
+                  </a>
+                </Magnetic>
               </li>
             ))}
             <li>

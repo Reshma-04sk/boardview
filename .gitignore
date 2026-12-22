@@ -31,3 +31,8 @@ blob-report
 next-env.d.ts
 *.tsbuildinfo
 e2e/.tmp
+
+# Deployment
+.vercel
+.env*
+!.env.example

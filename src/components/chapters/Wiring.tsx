@@ -43,7 +43,7 @@ export function Wiring({ chapter }: { chapter: Chapter }) {
       aria-labelledby={`${chapter.id}-title`}
       className="relative h-[300svh]"
     >
-      <div className="sticky top-0 flex h-svh items-center">
+      <div className="sticky top-0 flex h-svh items-end pb-12 md:items-center md:pb-0">
         <div className="grid-12 w-full gap-y-6">
           <ChapterHead chapter={chapter} className="col-span-12 md:col-span-4" />
           <div className="col-span-12 self-end md:col-span-5 md:col-start-1 md:row-start-2">

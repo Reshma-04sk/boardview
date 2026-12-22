@@ -32,7 +32,7 @@ export const chapters: Chapter[] = [
     beat: 3,
     index: '04',
     title: 'Senses',
-    line: 'Sound, heat, motion, light and gas, turned into numbers.',
+    line: 'Sound, heat, motion and light, turned into numbers.',
   },
   { id: 'motion', beat: 4, index: '05', title: 'Motion', line: 'Numbers in. Torque out.' },
   {

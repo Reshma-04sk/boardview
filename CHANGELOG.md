@@ -1,5 +1,32 @@
 # Changelog
 
+## 2026-12-22: Phase 5 (polish, verification, deployment readiness)
+
+### Changed
+
+- **Profile.** The outro reads "Built by @Reshma-04sk" and links to the GitHub profile and this repo. LinkedIn, resume and email are `null` and hidden instead of showing placeholders. Project cards show a source link only when one exists. No `[ADD]` text remains, and an e2e test keeps it that way.
+- **Headers.** The story header and the `/explore` header share one structure: wordmark home, main links, GitHub, and a `nav` landmark labelled "Main". The story header gets the same fade-to-void backdrop, so content no longer shows through behind the wordmark. A new e2e test checks the header on every route.
+- **Phones.** In chapters 03–06 the copy anchors to the bottom of the screen, and the camera projection lifts each scene into the top part (`setViewOffset`), so the 3D is no longer hidden behind text.
+- **Copy.** The hero promised "six senses" and "four actuators", and chapter 04 promised gas. It now says four senses and three actuators, matching what is on screen, and part counts come from the registry.
+
+### Verified against manufacturer text this phase
+
+- **NXP MFRC522** (datasheet): 13.56 MHz; ISO/IEC 14443 A, MIFARE and NTAG; supply 2.5–3.6 V, 3.3 V typical.
+- **u-blox NEO-6** (GPS.G6-HW-09005): GPS L1 C/A with 50 channels; NMEA 0183 output; maximum navigation update rate 5 Hz on the NEO-6M.
+- **Semtech SX1278** (product page): LoRa, 137–525 MHz, integrated +20 dBm PA.
+- **Nordic nRF24 series** (product page): 2.4 GHz ISM band. Nordic now marks it "not recommended for new designs".
+
+### Still unverified (†)
+
+- nRF24L01 air rates and supply: the full specification was unreachable (403).
+- The 433 MHz band of common SX1278 modules: that is a module choice, not a chip figure.
+- The NEO-6M 9600 baud default: it depends on the configuration pins, and the PDF text does not show which row is the bold default.
+- HC-05, DHT22, SG90, PIR, SSD1306, relay and BC547 figures: no official datasheet was reachable.
+
+### Added
+
+- **Deployment:** `sitemap.xml` (every part page included), `robots.txt`, a generated Open Graph share image, `authors` metadata, a site URL taken from `SITE_URL` or Vercel's production domain, `engines.node >= 20.9`, and `.vercel` and `.env*` in `.gitignore`. See "Deploying" in the README.
+
 ## 2026-12-22: Phase 4 (chapters 06–10)
 
 ### Added

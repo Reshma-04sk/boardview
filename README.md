@@ -9,9 +9,9 @@ An immersive WebGL scroll story: the visitor assembles a working IoT system from
 | 1     | Brief                                                             | Done     |
 | 2     | Scaffold, preloader, hero, nav, menu, curtain, HUD, cursor, sound | Done     |
 | 3     | Ch 2–5: brains, teardown, senses, motion                          | Done     |
-| 4     | Ch 6–10: wiring, talk, fundamentals, projects, power-on           | **Done** |
-| 5     | Polish and datasheet verification                                 | Next     |
-| 6     | Performance (Lighthouse, LOD, KTX2)                               | –        |
+| 4     | Ch 6–10: wiring, talk, fundamentals, projects, power-on           | Done     |
+| 5     | Polish, datasheet verification, deployment readiness              | **Done** |
+| 6     | Performance (Lighthouse, LOD, KTX2)                               | Next     |
 
 ## Pages
 
@@ -79,6 +79,19 @@ Dev helpers: `__scroll.beat = 2.5` in the console moves the story.
 | `npm run lint` / `npm run typecheck` | ESLint (with Next rules) / TypeScript                                                                              |
 | `npm run models`                     | Rebuild models and the manifest                                                                                    |
 
+## Deploying
+
+**Vercel** is the recommended host. This is a Next.js App Router site that prerenders every page (the story, the library, compare and one page per part), plus static GLBs. Vercel builds it with no configuration and serves it from its CDN. Render also works, as a Node web service (`npm ci && npm run build`, then `npm start`), but it runs a server for a static site, and its free tier sleeps between visits.
+
+**On Vercel:**
+
+1. Sign in at vercel.com with GitHub, choose **Add New → Project**, and import `Reshma-04sk/boardview`.
+2. Keep the detected defaults: framework Next.js, build `next build`, Node from `engines` (≥ 20.9).
+3. Deploy. No environment variables are needed: canonical URLs, the sitemap, `robots.txt` and the share image use `VERCEL_PROJECT_PRODUCTION_URL`, which Vercel sets at build time.
+4. With a custom domain, set `SITE_URL=https://your.domain` and redeploy, because these URLs are fixed at build time.
+
+Every later push to `main` redeploys automatically, and pull requests get preview URLs.
+
 ## Content rules
 
-Every hardware number on the site must be listed in `src/content/sources.ts` with its source URL. Unverified numbers are flagged there and in `CHANGELOG.md`. Personal links live in `src/content/profile.ts`; replace the `[ADD]` values before publishing.
+Every hardware number on the site must be listed in `src/content/sources.ts` with its source URL. Unverified numbers are flagged there and in `CHANGELOG.md`. Personal details live in `src/content/profile.ts`. The GitHub handle stands in for a name. LinkedIn, resume and email are `null` and stay hidden until you set them.

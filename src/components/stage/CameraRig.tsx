@@ -16,6 +16,7 @@ export function CameraRig() {
   const pos = useRef(new Vector3(0, 6, 60))
   const look = useRef(new Vector3())
   const sway = useRef({ x: 0, y: 0 })
+  const lift = useRef(0)
 
   useFrame(({ camera, size }, rawDt) => {
     const dt = Math.min(rawDt, 1 / 20) // no lurch after a background tab
@@ -50,6 +51,25 @@ export function CameraRig() {
       damp(l.z, shot.look[2], 3.2, dt),
     )
     camera.lookAt(l)
+
+    // Portrait, after the hero: chapter copy sits at the bottom of the screen, so slide
+    // the projection to put the subject in the upper part. (The hero has its own framing.)
+    if (camera instanceof PerspectiveCamera) {
+      const want = aspect < 1 ? Math.min(1, Math.max(0, (scrollState.beat - 0.6) * 2.5)) : 0
+      lift.current = damp(lift.current, want, 3.2, dt)
+      if (lift.current > 0.001) {
+        camera.setViewOffset(
+          size.width,
+          size.height,
+          0,
+          size.height * 0.2 * lift.current,
+          size.width,
+          size.height,
+        )
+      } else if (camera.view?.enabled) {
+        camera.clearViewOffset()
+      }
+    }
 
     if (camera instanceof PerspectiveCamera) {
       const fov = damp(camera.fov, shot.fov, 3.2, dt)

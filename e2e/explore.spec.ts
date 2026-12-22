@@ -64,3 +64,18 @@ test('compare two boards', async ({ page }) => {
   await expect(page.getByRole('table')).toContainText('Arduino Uno R3')
   expect(errors, errors.join('\n')).toEqual([])
 })
+
+test('every page has the same working header', async ({ page }) => {
+  for (const path of ['/explore', '/explore/rc522', '/explore/compare']) {
+    await page.goto(path)
+    const nav = page.getByRole('navigation', { name: 'Main' })
+    await expect(nav.getByRole('link', { name: /SILICON/ })).toHaveAttribute('href', '/')
+    for (const name of ['Story', 'Explore', 'Compare'])
+      await expect(nav.getByRole('link', { name, exact: true })).toBeVisible()
+  }
+  await page.goto('/')
+  await expect(page.getByRole('status')).toHaveCount(0, { timeout: 25_000 })
+  const nav = page.getByRole('navigation', { name: 'Main' })
+  await expect(nav.getByRole('link', { name: 'Explore' })).toBeVisible()
+  await expect(nav.getByRole('button', { name: 'Menu' })).toBeVisible()
+})

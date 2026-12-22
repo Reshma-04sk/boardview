@@ -6,6 +6,7 @@ import { chapters } from '@/content/chapters'
 import { gsap, scrollState } from '@/lib/scroll'
 import { click } from '@/lib/sound'
 import { setUi, useUi } from '@/lib/store'
+import { profile } from '@/content/profile'
 import { Scramble } from './Scramble'
 
 /**
@@ -31,11 +32,11 @@ export function Nav() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[opacity,transform] duration-700 ease-[var(--ease-expo)] ${
+      className={`fixed inset-x-0 top-0 z-50 bg-gradient-to-b from-void via-void/75 to-transparent transition-[opacity,transform] duration-700 ease-[var(--ease-expo)] ${
         booted ? 'opacity-100' : 'pointer-events-none -translate-y-4 opacity-0'
       }`}
     >
-      <div className="grid-12 items-center py-5">
+      <nav aria-label="Main" className="grid-12 items-center py-5">
         <a
           href="#boot"
           className="col-span-6 flex items-baseline gap-1 md:col-span-3"
@@ -52,13 +53,20 @@ export function Nav() {
           />
           <Scramble text={current.title} trigger="change" />
         </p>
-        <div className="col-span-6 flex items-center justify-end gap-6 md:col-span-3">
+        <div className="col-span-6 flex items-center justify-end gap-5 md:col-span-3 md:gap-6">
           <Link
             href="/explore"
             className="label py-2 text-bone-dim transition-colors hover:text-copper"
           >
             <Scramble text="Explore" />
           </Link>
+          <a
+            href={profile.github}
+            className="label hidden py-2 text-bone-dim transition-colors hover:text-copper sm:inline"
+          >
+            <Scramble text="GitHub" />
+            <span aria-hidden="true"> ↗</span>
+          </a>
           <button
             type="button"
             className="label group flex items-center gap-3 py-2"
@@ -84,7 +92,7 @@ export function Nav() {
             </span>
           </button>
         </div>
-      </div>
+      </nav>
     </header>
   )
 }

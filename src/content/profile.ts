@@ -1,12 +1,14 @@
 /**
- * Personal details for the outro and metadata.
- * TODO: replace every [ADD] value before publishing.
+ * Personal details for the outro, the headers and metadata. The GitHub handle
+ * stands in for a name. Links left as null are simply not shown: set one to a
+ * URL (or an email address) and it appears in the outro.
  */
 export const profile = {
-  name: '[ADD your name]',
+  handle: 'Reshma-04sk',
   role: 'Electronics & Communication Engineering',
   github: 'https://github.com/Reshma-04sk',
-  linkedin: '[ADD LinkedIn URL]',
-  resume: '[ADD resume URL or /resume.pdf]',
-  email: '[ADD email]',
+  repo: 'https://github.com/Reshma-04sk/boardview',
+  linkedin: null as string | null,
+  resume: null as string | null,
+  email: null as string | null,
 }

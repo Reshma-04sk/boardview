@@ -1,7 +1,7 @@
 /**
  * Chapter 09: four systems built only from parts in the registry. Each is a
  * build sheet: what senses, what decides, what acts, and how it reports.
- * `repo` stays a placeholder until there is a real write-up to link.
+ * `repo` is null until there is a real write-up to link; the card then shows none.
  */
 export interface Project {
   id: string
@@ -13,7 +13,8 @@ export interface Project {
   outputs: string[]
   /** How it reports or is controlled. */
   link: string
-  repo: string
+  /** Write-up or source, when there is one. */
+  repo: string | null
 }
 
 export const PROJECTS: Project[] = [
@@ -25,7 +26,7 @@ export const PROJECTS: Project[] = [
     brain: 'esp32',
     outputs: ['relay-module', 'oled-128x64'],
     link: 'Wi-Fi → MQTT dashboard',
-    repo: '[ADD repo URL]',
+    repo: null,
   },
   {
     id: 'weather',
@@ -35,7 +36,7 @@ export const PROJECTS: Project[] = [
     brain: 'arduino-nano',
     outputs: ['lora-sx1278'],
     link: 'LoRa → ESP32 gateway → cloud',
-    repo: '[ADD repo URL]',
+    repo: null,
   },
   {
     id: 'robot-car',
@@ -45,7 +46,7 @@ export const PROJECTS: Project[] = [
     brain: 'arduino-uno',
     outputs: ['dc-motor', 'servo-sg90'],
     link: 'Bluetooth SPP ← phone',
-    repo: '[ADD repo URL]',
+    repo: null,
   },
   {
     id: 'security',
@@ -55,6 +56,6 @@ export const PROJECTS: Project[] = [
     brain: 'pi-zero',
     outputs: ['relay-module'],
     link: 'Photo alert → phone',
-    repo: '[ADD repo URL]',
+    repo: null,
   },
 ]

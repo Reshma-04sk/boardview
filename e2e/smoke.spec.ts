@@ -115,9 +115,13 @@ test('chapters 06–10: netlist, spectrum, gallery, build sheets and outro', asy
     window.scrollTo(0, el.offsetTop + el.offsetHeight - window.innerHeight)
   })
   await expect(page.getByText('ALL RAILS UP', { exact: true })).toBeVisible({ timeout: 10_000 })
-  await expect(page.getByRole('link', { name: /GitHub/ })).toHaveAttribute(
+  const outro = page.locator('#power-on')
+  await expect(outro.getByRole('link', { name: /GitHub/ })).toHaveAttribute(
     'href',
     'https://github.com/Reshma-04sk',
   )
+  await expect(outro.getByRole('link', { name: '@Reshma-04sk' })).toBeVisible()
+  // No unfilled placeholders anywhere on the page.
+  await expect(page.locator('body')).not.toContainText('[ADD')
   expect(errors, errors.join('\n')).toEqual([])
 })

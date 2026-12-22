@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useEffect } from 'react'
+import { profile } from '@/content/profile'
 import { setUi } from '@/lib/store'
 import { Credits } from '../Credits'
 import { Cursor } from '../ui/Cursor'
@@ -27,12 +28,12 @@ export function ExploreFrame({
             className="col-span-6 flex items-baseline gap-1 md:col-span-3"
             aria-label="SILICON, the story"
           >
-            <span className="display text-[1.05rem]">Silicon</span>
+            <span className="display text-[1.05rem] tracking-[-0.02em]">Silicon</span>
             <span className="display text-[1.05rem] text-copper">/</span>
           </Link>
-          <ul className="label col-span-6 flex justify-end gap-6 md:col-span-9">
+          <ul className="label col-span-6 flex items-center justify-end gap-5 md:col-span-9 md:gap-6">
             <li>
-              <Link href="/" className="text-bone-dim hover:text-bone">
+              <Link href="/" className="py-2 text-bone-dim hover:text-bone">
                 Story
               </Link>
             </li>
@@ -53,6 +54,11 @@ export function ExploreFrame({
               >
                 Compare
               </Link>
+            </li>
+            <li className="hidden sm:block">
+              <a href={profile.github} className="text-bone-dim hover:text-bone">
+                GitHub<span aria-hidden="true"> ↗</span>
+              </a>
             </li>
           </ul>
         </nav>

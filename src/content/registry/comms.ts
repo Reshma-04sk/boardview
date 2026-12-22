@@ -103,7 +103,7 @@ void loop() {
     tagline: 'Two microcontrollers, one invisible wire.',
     model: { kind: 'procedural', builder: 'nrf24l01' },
     specs: [
-      { label: 'Band', value: '2.4 GHz ISM', unverified: true },
+      { label: 'Band', value: '2.4 GHz ISM' },
       { label: 'Air rate', value: '250 kbps / 1 / 2 Mbps', unverified: true },
       { label: 'Supply', value: '1.9–3.6 V', unverified: true },
       { label: 'Interface', value: 'SPI' },
@@ -158,7 +158,13 @@ void loop() {
 }`,
     },
     pairsWith: ['arduino-uno', 'arduino-nano', 'electrolytic-cap'],
-    sources: [],
+    sources: [
+      {
+        label: 'Nordic nRF24 series page (band only; not recommended for new designs)',
+        url: 'https://www.nordicsemi.com/Products/nRF24-series',
+        verified: true,
+      },
+    ],
     keywords: ['nrf24', 'rf24', '2.4ghz', 'spi', 'wireless', 'shockburst'],
   },
   {
@@ -168,9 +174,10 @@ void loop() {
     tagline: 'Slow, tiny packets that go for kilometres.',
     model: { kind: 'procedural', builder: 'lora-sx1278' },
     specs: [
-      { label: 'Modulation', value: 'LoRa chirp spread spectrum', unverified: true },
-      { label: 'Band', value: '433 MHz (module)', unverified: true },
-      { label: 'Supply', value: '3.3 V', unverified: true },
+      { label: 'Modulation', value: 'LoRa (Semtech)' },
+      { label: 'Chip range', value: '137–525 MHz' },
+      { label: 'Band', value: '433 MHz (common modules)', unverified: true },
+      { label: 'TX power', value: 'Up to +20 dBm' },
       { label: 'Interface', value: 'SPI' },
     ],
     pinout: [
@@ -221,7 +228,13 @@ void loop() {
 }`,
     },
     pairsWith: ['esp32', 'dht22'],
-    sources: [],
+    sources: [
+      {
+        label: 'Semtech SX1278 product page',
+        url: 'https://www.semtech.com/products/wireless-rf/lora-connect/sx1278',
+        verified: true,
+      },
+    ],
     keywords: ['lora', 'sx1278', 'ra-02', '433mhz', 'lpwan', 'long range'],
   },
   {
@@ -232,9 +245,9 @@ void loop() {
     model: { kind: 'procedural', builder: 'rc522' },
     specs: [
       { label: 'Chip', value: 'NXP MFRC522' },
-      { label: 'Carrier', value: '13.56 MHz', unverified: true },
-      { label: 'Cards', value: 'ISO/IEC 14443 A (MIFARE)', unverified: true },
-      { label: 'Supply', value: '3.3 V', unverified: true },
+      { label: 'Carrier', value: '13.56 MHz' },
+      { label: 'Cards', value: 'ISO/IEC 14443 A, MIFARE, NTAG' },
+      { label: 'Supply', value: '2.5–3.6 V (3.3 V typ.)' },
     ],
     pinout: [
       {
@@ -287,7 +300,13 @@ void loop() {
 }`,
     },
     pairsWith: ['arduino-uno', 'relay-module', 'servo-sg90'],
-    sources: [],
+    sources: [
+      {
+        label: 'NXP MFRC522 datasheet',
+        url: 'https://www.nxp.com/docs/en/data-sheet/MFRC522.pdf',
+        verified: true,
+      },
+    ],
     keywords: ['rfid', 'nfc', 'mfrc522', 'mifare', '13.56mhz', 'card'],
   },
   {
@@ -298,9 +317,10 @@ void loop() {
     model: { kind: 'procedural', builder: 'neo-6m' },
     specs: [
       { label: 'Receiver', value: 'u-blox NEO-6M' },
-      { label: 'Signal', value: 'GPS L1, 1575.42 MHz', unverified: true },
-      { label: 'Output', value: 'NMEA over UART, 9600 baud default', unverified: true },
-      { label: 'Fix rate', value: '1 Hz default', unverified: true },
+      { label: 'Signal', value: 'GPS L1 C/A, 50 channels' },
+      { label: 'Output', value: 'NMEA 0183 over UART' },
+      { label: 'Baud', value: '9600 (module default)', unverified: true },
+      { label: 'Fix rate', value: 'Up to 5 Hz' },
     ],
     pinout: [
       {
@@ -341,7 +361,13 @@ void loop() {
 }`,
     },
     pairsWith: ['arduino-uno', 'esp32', 'oled-128x64'],
-    sources: [],
+    sources: [
+      {
+        label: 'u-blox NEO-6 data sheet (GPS.G6-HW-09005)',
+        url: 'https://content.u-blox.com/sites/default/files/products/documents/NEO-6_DataSheet_(GPS.G6-HW-09005).pdf',
+        verified: true,
+      },
+    ],
     keywords: ['gps', 'gnss', 'nmea', 'u-blox', 'location'],
   },
 ]

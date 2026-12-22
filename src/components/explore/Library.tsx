@@ -82,7 +82,7 @@ export function Library() {
     <LayoutGroup>
       {/*
         One canvas behind the whole catalogue: every tile's preview is a drei <View>
-        (a scissored viewport), so 28 live previews share a single WebGL context.
+        (a scissored viewport), so every live preview share a single WebGL context.
         It stops drawing while the inspect view covers it.
       */}
       {mounted && (

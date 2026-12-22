@@ -8,6 +8,7 @@ import { gsap, scrollToId } from '@/lib/scroll'
 import { hasFinePointer, prefersReducedMotion } from '@/lib/motion'
 import { click } from '@/lib/sound'
 import { useUi } from '@/lib/store'
+import { parts } from '@/content/registry'
 import { useGsap } from '@/lib/useGsap'
 import { Magnetic } from '../ui/Magnetic'
 import { Scramble } from '../ui/Scramble'
@@ -132,8 +133,8 @@ export function Hero({ chapter }: { chapter: Chapter }) {
         <div className="col-span-12 md:col-span-4 md:col-start-9">
           <p className="hero-reveal invisible text-lead leading-snug text-bone">{chapter.line}</p>
           <p className="hero-reveal invisible mt-4 text-small leading-relaxed text-bone-dim">
-            Scroll to assemble a working IoT system from bare silicon: four brains, six senses, four
-            actuators and five radios, wired up one chapter at a time.
+            Scroll to assemble a working IoT system from bare silicon: four brains, four senses,
+            three actuators and five radios, wired up one chapter at a time.
           </p>
           <div className="hero-reveal invisible mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
             <Magnetic>
@@ -158,7 +159,7 @@ export function Hero({ chapter }: { chapter: Chapter }) {
               className="label text-bone-dim underline decoration-bone-faint underline-offset-8 transition-colors hover:text-copper"
               onPointerEnter={() => click(0.4)}
             >
-              <Scramble text="Or explore 28 parts" />
+              <Scramble text={`Or explore ${parts.length} parts`} />
             </Link>
           </div>
         </div>

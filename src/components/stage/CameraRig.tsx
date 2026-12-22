@@ -3,7 +3,7 @@ import { useRef } from 'react'
 import { PerspectiveCamera, Vector3 } from 'three'
 import { scrollState } from '@/lib/scroll'
 import { damp } from '@/lib/timeline'
-import { shotAt } from './path'
+import { outroPullback, shotAt } from './path'
 
 /** Pointer parallax in world units: enough to feel the depth, never an orbit. */
 const SWAY = 0.9
@@ -19,9 +19,16 @@ export function CameraRig() {
 
   useFrame(({ camera, size }, rawDt) => {
     const dt = Math.min(rawDt, 1 / 20) // no lurch after a background tab
-    const shot = shotAt(scrollState.beat)
+    const base = shotAt(scrollState.beat)
     const aspect = size.width / size.height
+    // Portrait screens step back. Like the outro pull-back, this scales the camera's
+    // offset from its target, never its world position: stations sit far from the origin.
     const fit = aspect < 1 ? 1 + (1 - aspect) * 1.1 : 1
+    const pull = outroPullback(scrollState.outro) * fit
+    const shot = {
+      ...base,
+      cam: base.cam.map((c, k) => base.look[k] + (c - base.look[k]) * pull) as typeof base.cam,
+    }
 
     const s = sway.current
     s.x = damp(s.x, scrollState.pointer.x * SWAY, 2.2, dt)
@@ -31,9 +38,9 @@ export function CameraRig() {
     const intro = 1 - scrollState.intro
     const p = pos.current
     p.set(
-      damp(p.x, shot.cam[0] * fit + s.x, 3.2, dt),
-      damp(p.y, shot.cam[1] * fit + s.y + intro * 4, 3.2, dt),
-      damp(p.z, shot.cam[2] * fit + intro * 18, 3.2, dt),
+      damp(p.x, shot.cam[0] + s.x, 3.2, dt),
+      damp(p.y, shot.cam[1] + s.y + intro * 4, 3.2, dt),
+      damp(p.z, shot.cam[2] + intro * 18, 3.2, dt),
     )
     camera.position.copy(p)
     const l = look.current

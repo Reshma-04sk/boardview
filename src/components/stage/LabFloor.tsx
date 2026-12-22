@@ -1,9 +1,10 @@
 import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
-import { Color, ShaderMaterial } from 'three'
+import { Color, ShaderMaterial, Vector2 } from 'three'
 import type { Mesh } from 'three'
 import { prefersReducedMotion } from '@/lib/motion'
 import { scrollState } from '@/lib/scroll'
+import { STATIONS } from './path'
 
 /**
  * The lab floor: an infinite-looking blueprint grid drawn in a fragment shader
@@ -25,6 +26,7 @@ export function LabFloor({ y = -4 }: { y?: number }) {
           uFade: { value: 70 },
           uTime: { value: 0 },
           uFlow: { value: 1 },
+          uCentre: { value: new Vector2() },
         },
         vertexShader: /* glsl */ `
           varying vec3 vWorld;
@@ -41,6 +43,7 @@ export function LabFloor({ y = -4 }: { y?: number }) {
           uniform float uFade;
           uniform float uTime;
           uniform float uFlow;
+          uniform vec2 uCentre;
           varying vec3 vWorld;
 
           float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -79,7 +82,9 @@ export function LabFloor({ y = -4 }: { y?: number }) {
             float fade = 1.0 - smoothstep(uFade * 0.25, uFade, camDist);
             // Scan ring: a thin copper band at radius uScan, with a soft trailing glow.
             float ring = smoothstep(1.2, 0.0, abs(dist - uScan)) * (1.0 - smoothstep(0.0, uFade, uScan));
-            float flow = pulses(p) * uFlow * (1.0 - smoothstep(6.0, 45.0, dist));
+            // Current radiates from whichever station is powered: the hero at boot, the build at the end.
+            float fromCentre = length(p - uCentre);
+            float flow = pulses(p - uCentre) * uFlow * (1.0 - smoothstep(6.0, 45.0, fromCentre));
             vec3 col = uMinor * (minor + major) * 1.6 + uCopper * (ring * 0.9 + flow * 1.6);
             float alpha = (minor + major + ring + flow) * fade;
             if (alpha < 0.002) discard;
@@ -98,18 +103,21 @@ export function LabFloor({ y = -4 }: { y?: number }) {
     // The scan sweeps outward once, during the boot intro; current starts flowing after it.
     m.uniforms.uScan.value = scrollState.intro * 80
     m.uniforms.uTime.value = clock.elapsedTime
-    m.uniforms.uFlow.value = reduced ? 0 : scrollState.intro
+    // From the projects chapter on, the pulses move to the power-on build and wait for its switch.
+    const end = scrollState.beat > 8.2
+    m.uniforms.uCentre.value.set(end ? STATIONS.power[0] : 0, end ? STATIONS.power[2] : 0)
+    m.uniforms.uFlow.value = reduced ? 0 : end ? scrollState.outro : scrollState.intro
   })
 
   return (
     <mesh
       ref={mesh}
       rotation-x={-Math.PI / 2}
-      position-y={y}
+      position={[250, y, 0]}
       material={material}
       frustumCulled={false}
     >
-      <planeGeometry args={[700, 400]} />
+      <planeGeometry args={[1300, 400]} />
     </mesh>
   )
 }

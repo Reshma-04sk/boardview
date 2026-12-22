@@ -77,3 +77,47 @@ test('reduced motion: boots and shows the hero without animation', async ({ brow
   expect(errors, errors.join('\n')).toEqual([])
   await context.close()
 })
+
+test('chapters 06–10: netlist, spectrum, gallery, build sheets and outro', async ({ page }) => {
+  const errors = collectErrors(page)
+  await page.goto('/')
+  await expect(page.getByRole('status')).toHaveCount(0, { timeout: 25_000 })
+
+  // 06: every wire in the netlist, and hovering a row marks it (and its 3D wire).
+  const wiring = page.locator('#wiring')
+  await expect(wiring.locator('[data-wire]')).toHaveCount(5)
+  await page.evaluate(() => document.getElementById('wiring')?.scrollIntoView())
+  const trig = wiring.locator('[data-wire="trig"]')
+  await trig.hover()
+  await expect(trig).toHaveAttribute('data-hover', '1')
+
+  // 07: the spectrum chart and its table view.
+  const talk = page.locator('#talk')
+  await expect(talk.getByRole('img', { name: /spectrum/i })).toHaveCount(1)
+  await expect(talk.getByRole('table')).toContainText('SX1278')
+
+  // 08: six fundamentals, each with an inspect link where the registry has the part.
+  const gallery = page.getByRole('region', { name: 'Fundamental components' })
+  await expect(gallery.locator('[data-card]:not([aria-hidden])')).toHaveCount(6)
+  await expect(gallery.getByRole('link', { name: /Inspect in 3D/ })).toHaveCount(5)
+
+  // 09: four build sheets whose part chips open real inspect pages.
+  const projects = page.locator('#projects')
+  await expect(projects.getByRole('heading', { level: 3 })).toHaveCount(4)
+  await expect(projects.getByRole('link', { name: 'SX1278 LoRa' })).toHaveAttribute(
+    'href',
+    '/explore/lora-sx1278',
+  )
+
+  // 10: power on; the rails report up once the outro is scrolled through.
+  await page.evaluate(() => {
+    const el = document.getElementById('power-on')!
+    window.scrollTo(0, el.offsetTop + el.offsetHeight - window.innerHeight)
+  })
+  await expect(page.getByText('ALL RAILS UP', { exact: true })).toBeVisible({ timeout: 10_000 })
+  await expect(page.getByRole('link', { name: /GitHub/ })).toHaveAttribute(
+    'href',
+    'https://github.com/Reshma-04sk',
+  )
+  expect(errors, errors.join('\n')).toEqual([])
+})

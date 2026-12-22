@@ -36,6 +36,10 @@ export type ProceduralId =
   | 'relay-module'
   | 'dc-motor'
   | 'hc-05'
+  | 'nrf24l01'
+  | 'lora-sx1278'
+  | 'rc522'
+  | 'neo-6m'
 
 export type ModelRef =
   | {

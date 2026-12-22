@@ -23,6 +23,8 @@ export const scrollState = {
   pointer: { x: 0, y: 0 },
   /** 0 until the preloader hands off, then animated to 1 (intro fade of the model). */
   intro: 0,
+  /** 0..1 through the last chapter (the beat itself stops at 9 there). Set by the Outro section. */
+  outro: 0,
   /** Number of chapters measured (sections with data-beat). */
   chapters: 0,
 }
@@ -89,11 +91,22 @@ export function initScroll(): () => void {
   }
   ScrollTrigger.addEventListener('refresh', measure)
 
+  // ScrollTrigger only reports velocity while scrolling; once the page rests, let it fall to 0.
+  let lastUpdate = 0
+  const settle = () => {
+    if (scrollState.velocity !== 0 && performance.now() - lastUpdate > 120) {
+      scrollState.velocity *= 0.8
+      if (Math.abs(scrollState.velocity) < 1) scrollState.velocity = 0
+    }
+  }
+  gsap.ticker.add(settle)
+
   // One page-wide trigger keeps beat, progress and velocity up to date.
   const tracker = ScrollTrigger.create({
     start: 0,
     end: 'max',
     onUpdate: (self) => {
+      lastUpdate = performance.now()
       scrollState.beat = beatFromScroll(self.scroll(), stops)
       scrollState.progress = self.progress
       scrollState.velocity = self.getVelocity()
@@ -114,6 +127,7 @@ export function initScroll(): () => void {
     window.removeEventListener('pointermove', onPointer)
     ScrollTrigger.removeEventListener('refresh', measure)
     tracker.kill()
+    gsap.ticker.remove(settle)
     if (tick) gsap.ticker.remove(tick)
     lenis?.destroy()
     lenis = null

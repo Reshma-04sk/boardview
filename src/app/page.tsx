@@ -2,10 +2,14 @@ import { Credits } from '@/components/Credits'
 import { Experience } from '@/components/Experience'
 import { Hero } from '@/components/chapters/Hero'
 import { Brains } from '@/components/chapters/Brains'
-import { ChapterStub } from '@/components/chapters/ChapterStub'
+import { Fundamentals } from '@/components/chapters/Fundamentals'
 import { Motion } from '@/components/chapters/Motion'
+import { Outro } from '@/components/chapters/Outro'
+import { Projects } from '@/components/chapters/Projects'
 import { Senses } from '@/components/chapters/Senses'
+import { Talk } from '@/components/chapters/Talk'
 import { Teardown } from '@/components/chapters/Teardown'
+import { Wiring } from '@/components/chapters/Wiring'
 import { chapters } from '@/content/chapters'
 
 /**
@@ -13,7 +17,8 @@ import { chapters } from '@/content/chapters'
  * page reads and indexes without WebGL. <Experience> adds the stage and the UI chrome.
  */
 export default function Page() {
-  const [hero, brains, teardown, senses, motion, ...rest] = chapters
+  const [hero, brains, teardown, senses, motion, wiring, talk, fundamentals, projects, powerOn] =
+    chapters
   return (
     <Experience>
       <main id="main">
@@ -22,9 +27,11 @@ export default function Page() {
         <Teardown chapter={teardown} />
         <Senses chapter={senses} />
         <Motion chapter={motion} />
-        {rest.map((c) => (
-          <ChapterStub key={c.id} chapter={c} />
-        ))}
+        <Wiring chapter={wiring} />
+        <Talk chapter={talk} />
+        <Fundamentals chapter={fundamentals} />
+        <Projects chapter={projects} />
+        <Outro chapter={powerOn} />
       </main>
       <Credits />
     </Experience>

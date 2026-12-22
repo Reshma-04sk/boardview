@@ -11,6 +11,7 @@ import {
   Box3,
   BoxGeometry,
   CanvasTexture,
+  CatmullRomCurve3,
   Color,
   CylinderGeometry,
   Group,
@@ -21,6 +22,7 @@ import {
   SphereGeometry,
   SRGBColorSpace,
   TorusGeometry,
+  TubeGeometry,
   Vector3,
 } from 'three'
 import type { BufferGeometry, Material } from 'three'
@@ -41,6 +43,10 @@ const mat = {
   steel: new MeshStandardMaterial({ color: '#9aa1a8', roughness: 0.35, metalness: 1 }),
   relayBlue: new MeshStandardMaterial({ color: '#2457b8', roughness: 0.5 }),
   terminal: new MeshStandardMaterial({ color: '#2e7fb8', roughness: 0.5 }),
+  // Satin finishes for flat metal (shield cans, printed traces): a mirror would
+  // only reflect the dark studio and read as black.
+  tin: new MeshStandardMaterial({ color: '#b9bec4', roughness: 0.42, metalness: 0.55 }),
+  trace: new MeshStandardMaterial({ color: '#d9a64e', roughness: 0.4, metalness: 0.35 }),
 }
 
 const bandColour: Record<string, string> = {
@@ -479,6 +485,113 @@ const builders: Record<ProceduralId, () => Group> = {
     for (let i = 0; i < 6; i++)
       add(pins, box(8.5, 0.64, 0.64), mat.gold, [-23.5, (i - 2.5) * 2.54, -1.25])
     g.add(carrier, bt, pins)
+    return g
+  },
+
+  nrf24l01() {
+    const g = new Group()
+    const pcb = part('pcb')
+    add(pcb, box(29, 15.2, 1.2), mat.mask, [0, 0, 0])
+    const rf = part('rf', [0, 0, 7])
+    add(rf, box(4, 4, 0.9), mat.black, [1, 0, 1.05]) // nRF24L01+ QFN
+    add(rf, box(3.2, 1.2, 0.01), label('nRF24', 3.2, 1.2, '#9aa1a8'), [1, 0, 1.51])
+    add(rf, box(3.2, 1.8, 1.1), mat.tin, [5.5, -3.5, 1.15]) // 16 MHz crystal
+    // Meander PCB antenna at the far end.
+    const ant = part('antenna', [6, 0, 4])
+    for (let i = 0; i < 5; i++) {
+      add(ant, box(0.6, 11, 0.05), mat.trace, [8.5 + i * 1.6, 0, 0.63])
+      add(ant, box(1.6, 0.6, 0.05), mat.trace, [9.3 + i * 1.6, i % 2 ? -5.2 : 5.2, 0.63])
+    }
+    // 2 × 4 header through the board, pins out of the back. Registry order pairs the rows.
+    const pins = part('header', [0, 0, -8])
+    add(pins, box(5.1, 10.2, 2.5), mat.black, [-11.5, 0, -1.85])
+    for (let k = 0; k < 8; k++) {
+      const col = Math.floor(k / 2)
+      const row = k % 2
+      const p = add(pins, box(0.64, 0.64, 8.5), mat.gold, [
+        -12.77 + row * 2.54,
+        3.81 - col * 2.54,
+        -3.6,
+      ])
+      pin(p, k)
+    }
+    g.add(pcb, rf, ant, pins)
+    return g
+  },
+
+  'lora-sx1278'() {
+    const g = new Group()
+    const pcb = part('pcb')
+    add(pcb, box(17, 16, 1), mat.mask, [0, 0, 0])
+    const can = part('shield', [0, 0, 8])
+    add(can, box(14, 13, 2.2), mat.tin, [0, 0.5, 1.6])
+    add(can, box(10, 2.4, 0.01), label('SX1278', 10, 2.4, '#2a2d31'), [0, 1.5, 2.71])
+    // Castellated pads: 4 a side, tagged in registry order down the left then the right.
+    const pads = part('pads')
+    for (let k = 0; k < 8; k++) {
+      const side = k < 4 ? -1 : 1
+      const y = 3.6 - (k % 4) * 2.4
+      pin(add(pads, box(1.4, 1.2, 1.1), mat.gold, [side * 8.2, y, 0]), k)
+    }
+    // Spring antenna soldered to the top edge: a helix along +Y.
+    const ant = part('antenna', [0, 10, 0])
+    const turns = 9
+    const pts: Vector3[] = []
+    for (let i = 0; i <= turns * 16; i++) {
+      const a = (i / 16) * Math.PI * 2
+      pts.push(new Vector3(Math.cos(a) * 1.6, 8 + (i / 16) * 1.5, Math.sin(a) * 1.6 + 1.6))
+    }
+    add(ant, new TubeGeometry(new CatmullRomCurve3(pts), turns * 32, 0.25, 6), mat.copper)
+    g.add(pcb, can, pads, ant)
+    return g
+  },
+
+  rc522() {
+    const g = new Group()
+    const pcb = part('pcb')
+    add(pcb, box(60, 39, 1.6), mat.maskBlue, [0, 0, 0])
+    // Antenna: three nested rectangular loops of copper on the top half.
+    const coil = part('antenna-coil', [0, 0, 6])
+    for (let k = 0; k < 3; k++) {
+      const w = 50 - k * 3
+      const h = 22 - k * 3
+      const y = 6
+      add(coil, box(w, 0.7, 0.05), mat.trace, [0, y + h / 2, 0.83])
+      add(coil, box(w, 0.7, 0.05), mat.trace, [0, y - h / 2, 0.83])
+      add(coil, box(0.7, h, 0.05), mat.trace, [-w / 2, y, 0.83])
+      add(coil, box(0.7, h, 0.05), mat.trace, [w / 2, y, 0.83])
+    }
+    const ic = part('reader', [0, 0, 10])
+    add(ic, box(5, 5, 0.9), mat.black, [-14, -11, 1.25]) // MFRC522
+    add(ic, box(4.4, 1.4, 0.01), label('RC522', 4.4, 1.4, '#9aa1a8'), [-14, -11, 1.71])
+    add(ic, box(5, 2, 1.4), mat.tin, [-4, -11, 1.5]) // 27.12 MHz crystal
+    const pins = part('header', [0, -8, 0])
+    header(pins, 8, -18, -1.2)
+    g.add(pcb, coil, ic, pins)
+    return g
+  },
+
+  'neo-6m'() {
+    const g = new Group()
+    const pcb = part('pcb')
+    add(pcb, box(36, 25, 1.6), mat.maskBlue, [0, 0, 0])
+    const rx = part('receiver', [0, 0, 7])
+    add(rx, box(16, 12.2, 2.4), mat.tin, [-6, 1, 2])
+    add(rx, box(12, 2.2, 0.01), label('NEO-6M', 12, 2.2, '#2a2d31'), [-6, 2, 3.21])
+    add(rx, cyl(3, 2.5, 24), mat.steel, [9, 2, 2.05], [Math.PI / 2, 0, 0]) // backup cell
+    // Ceramic patch antenna, lifted off in the exploded view.
+    const patch = part('patch-antenna', [0, 0, 16])
+    add(
+      patch,
+      box(25, 25, 4),
+      new MeshStandardMaterial({ color: '#c9b99a', roughness: 0.7 }),
+      [0, 0, 5.4],
+    )
+    add(patch, box(18, 18, 0.2), mat.tin, [0, 0, 7.5])
+    add(patch, cyl(1.2, 0.6, 16), mat.gold, [2, 2, 7.7], [Math.PI / 2, 0, 0])
+    const pins = part('header', [0, -6, 0])
+    header(pins, 4, -12.5, -1.2)
+    g.add(pcb, rx, patch, pins)
     return g
   },
 }

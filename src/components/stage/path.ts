@@ -1,4 +1,4 @@
-import { lerp3, sample } from '@/lib/timeline'
+import { lerp3, quartInOut, sample } from '@/lib/timeline'
 import type { Keyframe, Vec3 } from '@/lib/timeline'
 
 /**
@@ -7,8 +7,7 @@ import type { Keyframe, Vec3 } from '@/lib/timeline'
  * between stations with quart in-out (see timeline.ts), then CameraRig damps
  * it again so scroll jitter never reaches the lens.
  *
- * Phase 2 defines the hero precisely. Later chapters get their stations as
- * they are built; until then the camera drifts back from the hero board.
+ * Chapters 08 and 09 are mostly DOM, so the camera stays wide and dim there.
  */
 export interface Shot {
   cam: Vec3
@@ -30,6 +29,11 @@ export const STATIONS = {
   teardown: [120, 0, 0] as Vec3,
   senses: [180, 0, 0] as Vec3,
   motion: [240, 0, 0] as Vec3,
+  wiring: [300, 0, 0] as Vec3,
+  talk: [360, 0, 0] as Vec3,
+  /** Chapters 08 and 09 are DOM-led; the camera climbs over the floor between here and power. */
+  gallery: [420, 0, 0] as Vec3,
+  power: [480, 0, 0] as Vec3,
 }
 
 const at = (station: Vec3, cam: Vec3, look: Vec3 = [0, 0, 0], fov = 24): Shot => ({
@@ -54,10 +58,27 @@ export const SHOTS: Keyframe<Shot>[] = [
   // 05 Motion: actuators in a row, low and close.
   { at: 4, value: at(STATIONS.motion, [-4, 6, 30], [-4, 0, 0], 24) },
   { at: 4.62, value: at(STATIONS.motion, [-1, 7, 30], [-4, 0, 0], 24) },
-  // 06–10 are built in the next phase; hold a wide view until then.
-  { at: 5.4, value: at(STATIONS.motion, [0, 14, 52], [0, 0, 0], 28) },
-  { at: 9, value: at(STATIONS.motion, [0, 14, 52], [0, 0, 0], 28) },
+  // 06 Wiring: the bench from above the sensor end, then along the wires to the Pi.
+  // The bench sits right of centre, clear of the netlist on the left.
+  { at: 5, value: at(STATIONS.wiring, [-9, 32, 40], [-7, 0, -1], 28) },
+  { at: 5.3, value: at(STATIONS.wiring, [-6, 30, 42], [-6, 0, -1], 28) },
+  { at: 5.62, value: at(STATIONS.wiring, [-3, 30, 40], [-5, 0, -2], 28) },
+  // 07 Talk: radios on an arc, the cloud above; tilt up as the packets rise.
+  // The panel takes the right; the radios sit left of centre.
+  { at: 6, value: at(STATIONS.talk, [3, 17, 48], [4, 2, 0], 28) },
+  { at: 6.62, value: at(STATIONS.talk, [3, 18, 48], [4, 4, 0], 30) },
+  // 08 Fundamentals: the stage steps back to the floor so the gallery has the screen.
+  { at: 7, value: at(STATIONS.gallery, [0, 34, 34], [0, 0, 0], 30) },
+  // 09 Projects: high over the dark build, waiting for the switch.
+  { at: 8, value: at(STATIONS.power, [0, 30, 46], [0, 0, 0], 26) },
+  // 10 Power on: down to the bench. The outro then pulls back (CameraRig reads scrollState.outro).
+  { at: 9, value: at(STATIONS.power, [0, 15, 40], [0, -4, 0], 24) },
 ]
+
+/** Chapter 10: how far the camera pulls back as the outro scrolls (multiplies the offset). */
+export function outroPullback(outro: number): number {
+  return 1 + 0.45 * quartInOut(outro)
+}
 
 export function shotAt(beat: number): Shot {
   return sample(beat, SHOTS, mixShot)

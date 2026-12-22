@@ -39,3 +39,32 @@ export function motorDuty(beat: number): number {
 export function relayClosed(beat: number): boolean {
   return beat >= 4.5 && beat < 5.2
 }
+
+/*
+ * Chapter 06 (300vh) is pinned for 5 → 5.67, chapter 07 (300vh) for 6 → 6.67.
+ * The outro is the last chapter, so the beat stops at 9 when it reaches the
+ * top; its own progress is `scrollState.outro` (set by the Outro section).
+ */
+
+/** Chapter 06: how much of wire `i` is drawn, 0..1. Wires lay down one after another. */
+export function wireDrawn(beat: number, i: number): number {
+  const start = 5.04 + i * 0.07
+  return progressIn(beat, start, start + 0.09)
+}
+
+/** Chapter 06: current flows once the circuit is closed (the last wire is down). */
+export function currentOn(beat: number, wires: number): boolean {
+  return wireDrawn(beat, wires - 1) >= 1
+}
+
+/** Chapter 07: which radio is transmitting, −1 before the first. Five slots across the pin. */
+export function activeRadio(beat: number, count: number): number {
+  if (beat < 6.04) return -1
+  return Math.min(count - 1, Math.floor((beat - 6.04) / (0.56 / count)))
+}
+
+/** Chapter 10: LEDs light one after another as the outro scrolls in. */
+export function ledLit(outro: number, i: number, count: number): number {
+  const start = 0.08 + (i / count) * 0.45
+  return progressIn(outro, start, start + 0.06)
+}

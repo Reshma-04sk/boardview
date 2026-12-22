@@ -19,6 +19,9 @@ import { LabFloor } from './LabFloor'
 import { BrainsStation } from './stations/BrainsStation'
 import { HeroStation } from './stations/HeroStation'
 import { MotionStation } from './stations/MotionStation'
+import { PowerOnStation } from './stations/PowerOnStation'
+import { TalkStation } from './stations/TalkStation'
+import { WiringStation } from './stations/WiringStation'
 import { SensesStation } from './stations/SensesStation'
 import { TeardownStation } from './stations/TeardownStation'
 
@@ -111,6 +114,16 @@ export default function Stage({ onReady }: { onReady: () => void }) {
           </Suspense>
           <Suspense fallback={null}>
             <MotionStation />
+          </Suspense>
+          {/* Chapters 06, 07 and 10. 08 and 09 are DOM-led over a dim floor. */}
+          <Suspense fallback={null}>
+            <WiringStation />
+          </Suspense>
+          <Suspense fallback={null}>
+            <TalkStation />
+          </Suspense>
+          <Suspense fallback={null}>
+            <PowerOnStation />
           </Suspense>
 
           {/* Dust in the lamp light: gives a palm-sized board a sense of scale. */}

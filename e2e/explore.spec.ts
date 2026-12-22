@@ -21,7 +21,7 @@ test('library: search, filter, open a part and close it', async ({ page }) => {
   const errors = collectErrors(page)
   await page.goto('/explore')
   await expect(page.getByRole('heading', { level: 1, name: 'Explore' })).toBeVisible()
-  await expect(page.getByText('28 results')).toBeVisible()
+  await expect(page.getByText('32 results')).toBeVisible()
 
   await page.getByRole('searchbox', { name: 'Search parts' }).fill('ssd1306')
   await expect(page.getByText('1 result for “ssd1306”')).toBeVisible()

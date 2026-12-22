@@ -215,3 +215,60 @@
   opacity: 1;
   transform: none;
 }
+
+/* ---------- Chapter 09: build-sheet diagrams and tilt glare ---------- */
+.project-diagram .node {
+  fill: rgb(7 9 10 / 0.8);
+  stroke: rgb(231 228 218 / 0.3);
+  stroke-width: 1;
+}
+.project-diagram .brain {
+  stroke: var(--color-copper);
+  fill: rgb(224 135 75 / 0.08);
+}
+.project-diagram .node-label {
+  fill: var(--color-bone);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+}
+.project-diagram .brain-label {
+  fill: var(--color-copper);
+}
+.project-diagram .flow {
+  fill: none;
+  stroke: var(--color-copper);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 5;
+  opacity: 0.75;
+  animation: flow 1.2s linear infinite;
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+.tilt-card {
+  position: relative;
+}
+.tilt-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+  background: radial-gradient(
+    circle at var(--gx, 50%) var(--gy, 50%),
+    rgb(224 135 75 / 0.09),
+    transparent 45%
+  );
+}
+.tilt-card:hover::after {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-diagram .flow {
+    animation: none;
+  }
+}

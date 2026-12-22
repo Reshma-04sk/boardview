@@ -1,5 +1,33 @@
 # Changelog
 
+## 2026-12-22: Phase 4 (chapters 06–10)
+
+### Added
+
+- **06 Wiring.** The HC-SR04 circuit from the registry (VCC → 5V, Trig → D9, Echo → D10, GND → GND) is wired as you scroll. Each jumper is a tube drawn ring by ring along a Catmull-Rom curve, with Dupont housings at its ends. A USB cable then joins the Uno to the Pi Zero. When the last wire lands, instanced particles flow along every wire in its signal's direction. Wires and netlist rows highlight each other on hover, and the hovered net shows in the cursor reticle.
+- **07 Talk.** RC522, SX1278, NEO-6M, HC-05 and nRF24L01 key up one by one. A radial-wave shader draws their rings; the GPS rings travel inward, because the receiver only listens. Packets hop to an ESP32 gateway, then up to a wireframe cloud. The DOM side is a log-frequency spectrum chart with leader labels and hover tooltips, plus the link table (the chart's table view) and a message counter labelled as simulated.
+- **08 Fundamentals.** An infinite gallery with an SVG schematic symbol and governing law per part. It drifts, takes scroll velocity (with a velocity lean) and dragging, and pauses on hover or keyboard focus. With reduced motion it is a plain scrollable row.
+- **09 Projects.** Four build sheets: smart home, weather station, robot car and security system. Block diagrams are generated from registry ids, and the part chips link to the inspect pages. Repo links are placeholders.
+- **10 Power On.** The full build on one bench. As the outro scrolls (`scrollState.outro`, because the beat stops at 9 on the last chapter), the LEDs light in sequence with a click, a warm lamp comes up, the floor's current pulses restart from the bench, and the camera pulls back. Name and links come from `profile.ts`; `[ADD]` values show as "soon".
+- **Four new registry parts**, each with a procedural model, pinout, circuit and code: nRF24L01, SX1278 LoRa, RC522 RFID and NEO-6M GPS. They also appear in `/explore` (32 parts).
+- **Tests**: unit tests for the chapter 06–10 timing (all inside each chapter's pinned window), and an e2e test for the netlist hover, spectrum chart, gallery, build-sheet links and power-on.
+
+### Fixed
+
+- **Phones saw no 3D after the hero.** `CameraRig` scaled the camera's world position for portrait screens, which threw it hundreds of units off for every station away from the origin. It now scales the offset from the target.
+- **Scroll velocity stuck at its last value when scrolling stopped.** It now decays to zero.
+- **Chapter titles at 390 px.** The minimum size drops from 2.4 to 2 rem, so "Fundamentals" fits.
+
+### Not verified this phase
+
+All new radio figures are marked † in the registry and the chapter 07 table: nRF24L01 band, rate and supply; SX1278 modulation, band and supply; RC522 carrier, card standard and supply; NEO-6M signal, output and fix rate; HC-05 (as before). Their datasheets were not fetched this session. The ESP32 gateway figures are the verified ones from phase 3.
+
+### Notes
+
+- Uno and Pi Zero header positions in chapter 06 are placed by eye: the wires land on the right header, but not necessarily on the exact pin. Calibrating `Header.from/to` for the GLB boards is still open (see `docs/SANDBOX-PLAN.md`).
+- Brief deviation: chapter 09 uses animated SVG block diagrams instead of mini R3F previews. Drawing scissor viewports into the story canvas would have fought the postprocessing pass, and `/explore` already shows every part live in 3D.
+- On phones the chapter copy still covers much of the 3D in chapters 04–07. That is a phase 5 layout pass.
+
 ## 2026-12-20: Phase 3 (parts library, registry, chapters 2–5)
 
 ### Added

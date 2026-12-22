@@ -96,4 +96,252 @@ void loop() {
     sources: [],
     keywords: ['bluetooth', 'spp', 'uart', 'wireless'],
   },
+  {
+    id: 'nrf24l01',
+    name: 'nRF24L01 2.4 GHz',
+    category: 'Comms',
+    tagline: 'Two microcontrollers, one invisible wire.',
+    model: { kind: 'procedural', builder: 'nrf24l01' },
+    specs: [
+      { label: 'Band', value: '2.4 GHz ISM', unverified: true },
+      { label: 'Air rate', value: '250 kbps / 1 / 2 Mbps', unverified: true },
+      { label: 'Supply', value: '1.9–3.6 V', unverified: true },
+      { label: 'Interface', value: 'SPI' },
+    ],
+    pinout: [
+      {
+        label: '2 × 4 header',
+        pins: [
+          { name: 'GND', fn: 'Ground' },
+          { name: 'VCC', fn: '3.3 V only' },
+          { name: 'CE', fn: 'Chip enable: TX / RX' },
+          { name: 'CSN', fn: 'SPI chip select' },
+          { name: 'SCK', fn: 'SPI clock' },
+          { name: 'MOSI', fn: 'SPI data in' },
+          { name: 'MISO', fn: 'SPI data out' },
+          { name: 'IRQ', fn: 'Interrupt, active low' },
+        ],
+      },
+    ],
+    howItWorks:
+      'A packet radio on the same band as Wi-Fi, with no network stack: you pick a channel and a pipe address, write a payload over SPI, and the chip handles the preamble, CRC, acknowledgement and retries.',
+    circuit: {
+      title: 'nRF24L01 on an Uno',
+      nets: [
+        { from: 'VCC', to: '3.3V', note: 'Add 10 µF across VCC–GND near the module' },
+        { from: 'CE', to: 'D9' },
+        { from: 'CSN', to: 'D10' },
+        { from: 'SCK', to: 'D13' },
+        { from: 'MOSI', to: 'D11' },
+        { from: 'MISO', to: 'D12' },
+        { from: 'GND', to: 'GND' },
+      ],
+    },
+    code: {
+      lang: 'arduino',
+      title: 'Send a reading (RF24 library)',
+      code: `#include <RF24.h>
+
+RF24 radio(9, 10);                 // CE, CSN
+const byte addr[6] = "NODE1";
+
+void setup() {
+  radio.begin();
+  radio.openWritingPipe(addr);
+  radio.stopListening();
+}
+
+void loop() {
+  int reading = analogRead(A0);
+  radio.write(&reading, sizeof(reading));
+  delay(500);
+}`,
+    },
+    pairsWith: ['arduino-uno', 'arduino-nano', 'electrolytic-cap'],
+    sources: [],
+    keywords: ['nrf24', 'rf24', '2.4ghz', 'spi', 'wireless', 'shockburst'],
+  },
+  {
+    id: 'lora-sx1278',
+    name: 'SX1278 LoRa',
+    category: 'Comms',
+    tagline: 'Slow, tiny packets that go for kilometres.',
+    model: { kind: 'procedural', builder: 'lora-sx1278' },
+    specs: [
+      { label: 'Modulation', value: 'LoRa chirp spread spectrum', unverified: true },
+      { label: 'Band', value: '433 MHz (module)', unverified: true },
+      { label: 'Supply', value: '3.3 V', unverified: true },
+      { label: 'Interface', value: 'SPI' },
+    ],
+    pinout: [
+      {
+        label: 'Castellated pads',
+        pins: [
+          { name: '3.3V', fn: 'Supply' },
+          { name: 'GND', fn: 'Ground' },
+          { name: 'NSS', fn: 'SPI chip select' },
+          { name: 'SCK', fn: 'SPI clock' },
+          { name: 'MOSI', fn: 'SPI data in' },
+          { name: 'MISO', fn: 'SPI data out' },
+          { name: 'RST', fn: 'Reset, active low' },
+          { name: 'DIO0', fn: 'Packet sent / received interrupt' },
+        ],
+      },
+    ],
+    howItWorks:
+      'LoRa spreads each bit across a frequency sweep, a chirp. Longer chirps (a higher spreading factor) can be pulled out from below the noise floor, so the link trades data rate for range.',
+    circuit: {
+      title: 'SX1278 on an ESP32',
+      nets: [
+        { from: '3.3V', to: '3V3' },
+        { from: 'NSS', to: 'GPIO5' },
+        { from: 'SCK', to: 'GPIO18' },
+        { from: 'MOSI', to: 'GPIO23' },
+        { from: 'MISO', to: 'GPIO19' },
+        { from: 'RST', to: 'GPIO14' },
+        { from: 'DIO0', to: 'GPIO2' },
+        { from: 'GND', to: 'GND' },
+      ],
+    },
+    code: {
+      lang: 'arduino',
+      title: 'Send a packet (LoRa library)',
+      code: `#include <LoRa.h>
+
+void setup() {
+  LoRa.setPins(5, 14, 2);          // NSS, RST, DIO0
+  LoRa.begin(433E6);
+}
+
+void loop() {
+  LoRa.beginPacket();
+  LoRa.print("t=24.3");
+  LoRa.endPacket();
+  delay(10000);
+}`,
+    },
+    pairsWith: ['esp32', 'dht22'],
+    sources: [],
+    keywords: ['lora', 'sx1278', 'ra-02', '433mhz', 'lpwan', 'long range'],
+  },
+  {
+    id: 'rc522',
+    name: 'RC522 RFID',
+    category: 'Comms',
+    tagline: 'Reads a card from a few centimetres away.',
+    model: { kind: 'procedural', builder: 'rc522' },
+    specs: [
+      { label: 'Chip', value: 'NXP MFRC522' },
+      { label: 'Carrier', value: '13.56 MHz', unverified: true },
+      { label: 'Cards', value: 'ISO/IEC 14443 A (MIFARE)', unverified: true },
+      { label: 'Supply', value: '3.3 V', unverified: true },
+    ],
+    pinout: [
+      {
+        label: 'Header',
+        pins: [
+          { name: 'SDA', fn: 'SPI chip select' },
+          { name: 'SCK', fn: 'SPI clock' },
+          { name: 'MOSI', fn: 'SPI data in' },
+          { name: 'MISO', fn: 'SPI data out' },
+          { name: 'IRQ', fn: 'Interrupt (often unused)' },
+          { name: 'GND', fn: 'Ground' },
+          { name: 'RST', fn: 'Reset' },
+          { name: '3.3V', fn: 'Supply' },
+        ],
+      },
+    ],
+    howItWorks:
+      'The antenna coil drives a 13.56 MHz field. A passive card harvests its power from that field and answers by loading it on and off, and the reader decodes those changes into the card ID and memory blocks.',
+    circuit: {
+      title: 'RC522 on an Uno',
+      nets: [
+        { from: 'SDA', to: 'D10' },
+        { from: 'SCK', to: 'D13' },
+        { from: 'MOSI', to: 'D11' },
+        { from: 'MISO', to: 'D12' },
+        { from: 'RST', to: 'D9' },
+        { from: '3.3V', to: '3.3V' },
+        { from: 'GND', to: 'GND' },
+      ],
+    },
+    code: {
+      lang: 'arduino',
+      title: 'Print a card UID (MFRC522 library)',
+      code: `#include <SPI.h>
+#include <MFRC522.h>
+
+MFRC522 rfid(10, 9);               // SS, RST
+
+void setup() {
+  Serial.begin(9600);
+  SPI.begin();
+  rfid.PCD_Init();
+}
+
+void loop() {
+  if (!rfid.PICC_IsNewCardPresent() || !rfid.PICC_ReadCardSerial()) return;
+  for (byte i = 0; i < rfid.uid.size; i++) Serial.print(rfid.uid.uidByte[i], HEX);
+  Serial.println();
+  rfid.PICC_HaltA();
+}`,
+    },
+    pairsWith: ['arduino-uno', 'relay-module', 'servo-sg90'],
+    sources: [],
+    keywords: ['rfid', 'nfc', 'mfrc522', 'mifare', '13.56mhz', 'card'],
+  },
+  {
+    id: 'neo-6m',
+    name: 'NEO-6M GPS',
+    category: 'Comms',
+    tagline: 'Listens to satellites, prints where you are.',
+    model: { kind: 'procedural', builder: 'neo-6m' },
+    specs: [
+      { label: 'Receiver', value: 'u-blox NEO-6M' },
+      { label: 'Signal', value: 'GPS L1, 1575.42 MHz', unverified: true },
+      { label: 'Output', value: 'NMEA over UART, 9600 baud default', unverified: true },
+      { label: 'Fix rate', value: '1 Hz default', unverified: true },
+    ],
+    pinout: [
+      {
+        label: 'Header',
+        pins: [
+          { name: 'VCC', fn: 'Supply (module regulates)' },
+          { name: 'RX', fn: 'From MCU TX' },
+          { name: 'TX', fn: 'NMEA sentences out' },
+          { name: 'GND', fn: 'Ground' },
+        ],
+      },
+    ],
+    howItWorks:
+      'It only receives. Each satellite broadcasts its position and a precise time; the receiver measures how late each signal arrives and solves for its own position from four or more of them, then prints NMEA text lines.',
+    circuit: {
+      title: 'NEO-6M on an Uno',
+      nets: [
+        { from: 'TX', to: 'D4 (SoftSerial RX)' },
+        { from: 'RX', to: 'D3 (SoftSerial TX)' },
+        { from: 'VCC', to: '5V' },
+        { from: 'GND', to: 'GND' },
+      ],
+    },
+    code: {
+      lang: 'arduino',
+      title: 'Echo NMEA sentences',
+      code: `#include <SoftwareSerial.h>
+
+SoftwareSerial gps(4, 3);          // RX, TX
+
+void setup() {
+  Serial.begin(115200);
+  gps.begin(9600);
+}
+
+void loop() {
+  while (gps.available()) Serial.write(gps.read());   // $GPGGA, $GPRMC ...
+}`,
+    },
+    pairsWith: ['arduino-uno', 'esp32', 'oled-128x64'],
+    sources: [],
+    keywords: ['gps', 'gnss', 'nmea', 'u-blox', 'location'],
+  },
 ]

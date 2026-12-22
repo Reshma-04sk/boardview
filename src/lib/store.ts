@@ -20,6 +20,8 @@ export interface UiState {
   transitionTo: string | null
   /** Chapter 03: hold the Pi Zero in x-ray (wireframe) mode. */
   xray: boolean
+  /** Chapter 06: the wire (net id) under the pointer, highlighted in 3D and in the netlist. */
+  hoverNet: string | null
 }
 
 let state: UiState = {
@@ -32,6 +34,7 @@ let state: UiState = {
   menuOpen: false,
   transitionTo: null,
   xray: false,
+  hoverNet: null,
 }
 
 const listeners = new Set<() => void>()

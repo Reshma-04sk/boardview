@@ -10,6 +10,7 @@ import type { Part } from '@/content/registry'
 import { isMobile } from '@/lib/motion'
 import { click } from '@/lib/sound'
 import { PreviewScene } from './PreviewScene'
+import { tuneRenderer } from '@/lib/webgl'
 
 const BOARDS = parts.filter(
   (p) => p.category === 'Boards' && p.id !== 'breadboard' && p.id !== 'nano-servo-shield',
@@ -50,6 +51,7 @@ export function Compare() {
           eventSource={document.body}
           dpr={isMobile() ? 1 : [1, 1.75]}
           onCreated={({ gl }) => {
+            tuneRenderer(gl)
             gl.toneMapping = ACESFilmicToneMapping
           }}
         >

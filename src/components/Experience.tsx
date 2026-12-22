@@ -2,6 +2,7 @@
 
 import dynamic from 'next/dynamic'
 import { useCallback, useEffect, useState } from 'react'
+import { models } from '@/content/models'
 import { gsap, initScroll, scrollState, ScrollTrigger, setScrollLocked } from '@/lib/scroll'
 import { setUi } from '@/lib/store'
 import { hasWebGL } from '@/lib/webgl'
@@ -12,6 +13,28 @@ import { MenuOverlay } from './ui/MenuOverlay'
 import { Nav } from './ui/Nav'
 import { Preloader } from './ui/Preloader'
 import { SignalLine } from './ui/SignalLine'
+
+/**
+ * Once the hero is up, download the remaining GLBs one at a time while the
+ * browser is idle. They land in the HTTP cache, so a station that mounts later
+ * only has to parse, not wait on the network.
+ */
+function prefetchModels() {
+  if (typeof window === 'undefined') return
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+    ?.saveData
+  if (saveData) return
+  const queue = models.map((m) => m.url)
+  const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 400))
+  const next = () => {
+    const url = queue.shift()
+    if (!url) return
+    fetch(url, { priority: 'low' } as RequestInit)
+      .catch(() => undefined)
+      .finally(() => idle(next))
+  }
+  idle(next)
+}
 
 // three.js, R3F and postprocessing load in their own chunk, client-only, after the DOM paints.
 const Stage = dynamic(() => import('./stage/Stage'), { ssr: false })
@@ -51,6 +74,7 @@ export function Experience({ children }: { children: React.ReactNode }) {
     // Raise the hero board out of the dark; the stage reads `intro` every frame.
     gsap.to(scrollState, { intro: 1, duration: 2.6, ease: 'expo.out' })
     ScrollTrigger.refresh()
+    prefetchModels()
   }, [])
 
   return (

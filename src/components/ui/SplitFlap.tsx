@@ -72,7 +72,9 @@ export function SplitFlap({
   }, [target])
 
   return (
-    <span className={`inline-flex gap-[2px] ${className}`} aria-label={text}>
+    <span className={`inline-flex gap-[2px] ${className}`}>
+      {/* Screen readers get the settled value; the flipping tiles are decoration. */}
+      <span className="sr-only">{text}</span>
       {shown.split('').map((c, i) => (
         <span
           key={i}

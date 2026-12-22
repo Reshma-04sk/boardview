@@ -10,8 +10,8 @@ An immersive WebGL scroll story: the visitor assembles a working IoT system from
 | 2     | Scaffold, preloader, hero, nav, menu, curtain, HUD, cursor, sound | Done     |
 | 3     | Ch 2–5: brains, teardown, senses, motion                          | Done     |
 | 4     | Ch 6–10: wiring, talk, fundamentals, projects, power-on           | Done     |
-| 5     | Polish, datasheet verification, deployment readiness              | **Done** |
-| 6     | Performance (Lighthouse, LOD, KTX2)                               | Next     |
+| 5     | Polish, datasheet verification, deployment readiness              | Done     |
+| 6     | Performance (Lighthouse, lazy stations, shader precompile)        | **Done** |
 
 ## Pages
 
@@ -61,6 +61,8 @@ Next.js 16 (App Router) · TypeScript · Tailwind v4 · React Three Fiber + drei
 - `src/components/stage/path.ts` holds the camera **shots** per beat (position, target, fov), eased with quart in-out and damped per frame in `CameraRig`.
 - Each chapter is a **station** in one world (`src/components/stage/stations/`). One world unit is 10 mm, and `useBoard` scales every GLB to its real size from the manifest.
 - `src/lib/store.ts` is a tiny store for rare UI events (hovered part, sound, menu, curtain). Per-frame values stay in `scrollState`, outside React.
+
+- Stations mount lazily (`Nearby`): each one the first time the story comes within about a chapter of it. Their shaders then compile in the background (`Precompile`, `compileAsync`) before they are first drawn, so boot only pays for the hero. Once the hero is up, the remaining GLBs are prefetched into the HTTP cache when the browser is idle.
 
 Dev helpers: `__scroll.beat = 2.5` in the console moves the story.
 

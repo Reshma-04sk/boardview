@@ -1,6 +1,6 @@
 import { useFrame } from '@react-three/fiber'
 import type { ThreeEvent } from '@react-three/fiber'
-import { useEffect, useRef } from 'react'
+import { useRef } from 'react'
 import type { Group } from 'three'
 import { scrollState } from '@/lib/scroll'
 import { setUi } from '@/lib/store'
@@ -22,14 +22,10 @@ const HERO_TILT: [number, number, number] = [0.62, -0.55, 0.16]
  * degrees toward the pointer, and turns away as the visitor scrolls on.
  * Hovering a part names it in the cursor reticle.
  */
-export function HeroStation({ onReady }: { onReady?: () => void }) {
+export function HeroStation() {
   const board = useBoard('pi-zero')
   const group = useRef<Group>(null)
   const live = useRef({ rx: HERO_TILT[0], ry: HERO_TILT[1], leave: 0 })
-
-  useEffect(() => {
-    onReady?.()
-  }, [onReady])
 
   useFrame(({ clock, size }, rawDt) => {
     const g = group.current

@@ -1,5 +1,46 @@
 # Changelog
 
+## 2026-12-22: Phase 6 (performance)
+
+Lighthouse 12 on `next start` (local production build, Chrome with GPU WebGL). Medians, because single runs swing by up to 20 points with a GPU scene:
+
+| Form factor | Before                  | After                    |
+| ----------- | ----------------------- | ------------------------ |
+| Desktop     | Performance 90, a11y 93 | Performance 93, a11y 100 |
+| Mobile      | Performance 62, a11y 93 | Performance 63, a11y 100 |
+
+Best Practices and SEO are 100 in every run. CLS stays ≤ 0.024.
+
+### Changed
+
+- **Lazy stations.** Chapters 02–10 mount the first time the story comes within about one chapter of them (`Nearby`), instead of all at load. Boot now loads 1 GLB, down from 7, and compiles only the hero's shaders.
+- **Background shader compile.** Each station's materials compile with `renderer.compileAsync`, and the station stays hidden until the programs are ready (`Precompile`). This removes the hitch when a station first appears mid-scroll. The hero does the same before the preloader hands off.
+- **Production renderer setting.** `debug.checkShaderErrors` is off in production builds, on all four canvases. The check queries link status straight away, which blocks until the driver finishes and defeats parallel shader compile. It stays on in development.
+- **Idle model prefetch.** After boot, the remaining GLBs download one at a time in idle callbacks. This is skipped when Save-Data is on.
+- **Inline CSS** (`experimental.inlineCss`): removes the one render-blocking stylesheet request.
+- **Phone LCP.** The preloader counter is larger on phones, so the late hero reveal no longer replaces it as the LCP element. Measured with 4× CPU throttling, LCP is now the counter alone at first paint.
+- **Accessibility 93 → 100.** Elements waiting for their moment (sensor cards, netlist rows, the radio table) dim to the palette's `bone-dim`, about 5:1, instead of to 30% opacity, which failed contrast. The split-flap board exposes its value through `sr-only` text, not `aria-label` on a `span`.
+
+### Fixed
+
+- **React "update during render" warning.** With lazy stations, model loads begin in the middle of a render. `LoadReporter` now subscribes to drei's progress store outside React and reports in a microtask.
+
+### Measured and left alone
+
+- **Remaining main-thread stalls are shader first-use:**
+
+  | Shader                              | Stall   |
+  | ----------------------------------- | ------- |
+  | Environment reflection blur (PMREM) | ~430 ms |
+  | Bloom and effect passes             | ~210 ms |
+  | Pi Zero material                    | ~155 ms |
+
+  These are WebGL programs being linked. Removing them means losing reflections or bloom, so they stay. Phones already skip post-processing.
+
+- **Faster boot sequence.** I tried halving the typed boot log. It brings the hero in about a second sooner, but it moves the hand-off work into Lighthouse's window: desktop median 69 against 93. The boot log keeps its original pace.
+- **KTX2 and LOD.** All 12 GLBs total 4.6 MB (the largest is 278 KB), with WebP textures and meshopt geometry. Stations far from the camera are already hidden and cost no draw calls, so LOD has nothing to cut. KTX2 needs `toktx`, which is not installed. It would help GPU memory more than download size here.
+- **Mobile performance.** This stays in the 60s on Lighthouse's simulated mid-range phone, mostly from WebGL shader compiles under 4× CPU throttling. Real phones with a GPU fare better than the simulation. The site is still usable and readable before the 3D is ready.
+
 ## 2026-12-22: Phase 5 (polish, verification, deployment readiness)
 
 ### Changed

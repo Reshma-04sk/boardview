@@ -67,10 +67,10 @@ export function Wiring({ chapter }: { chapter: Chapter }) {
                   data-hover={hoverNet === w.id ? '1' : '0'}
                   onPointerEnter={() => setUi({ hoverNet: w.id, hoverPart: `${w.from} → ${w.to}` })}
                   onPointerLeave={() => setUi({ hoverNet: null, hoverPart: null })}
-                  className="group grid grid-cols-[0.75rem_1fr_auto] items-baseline gap-x-3 border-b border-bone-faint py-2 text-small opacity-35 transition-[opacity,background-color] duration-500 data-[hover=1]:bg-bone-faint data-[on=1]:opacity-100"
+                  className="group grid grid-cols-[0.75rem_1fr_auto] items-baseline gap-x-3 border-b border-bone-faint py-2 text-small transition-colors duration-500 data-[hover=1]:bg-bone-faint data-[on=0]:[&_.text-bone]:text-bone-dim data-[on=0]:[&_.text-copper]:text-bone-dim"
                 >
                   <span
-                    className="inline-block size-2 translate-y-[-1px] rounded-full"
+                    className="inline-block size-2 translate-y-[-1px] rounded-full opacity-40 transition-opacity duration-500 group-data-[on=1]:opacity-100"
                     style={{ background: w.colour, boxShadow: `0 0 0 1px rgb(231 228 218 / 0.2)` }}
                     aria-hidden="true"
                   />

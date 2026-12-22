@@ -16,6 +16,8 @@ import { setUi } from '@/lib/store'
 import { CameraRig } from './CameraRig'
 import { stagePortal } from './portal'
 import { LabFloor } from './LabFloor'
+import { Nearby } from './Nearby'
+import { Precompile } from './Precompile'
 import { BrainsStation } from './stations/BrainsStation'
 import { HeroStation } from './stations/HeroStation'
 import { MotionStation } from './stations/MotionStation'
@@ -24,18 +26,29 @@ import { TalkStation } from './stations/TalkStation'
 import { WiringStation } from './stations/WiringStation'
 import { SensesStation } from './stations/SensesStation'
 import { TeardownStation } from './stations/TeardownStation'
+import { tuneRenderer } from '@/lib/webgl'
 
 const VOID = '#07090a'
 const COPPER = '#e0874b'
 /** Subtle: a quarter of a pixel of fringing at the frame edges, not a glitch effect. */
 const CA_OFFSET = new Vector2(0.00045, 0.0003)
 
-/** Forwards drei's loading progress to the DOM preloader and the HUD. */
+/**
+ * Forwards drei's loading progress to the DOM preloader and the HUD. Subscribed
+ * outside React: three's loading manager fires during the render of whichever
+ * model starts loading (stations mount lazily), and a React state update there
+ * would be an update-during-render. A microtask moves it after the render.
+ */
 function LoadReporter() {
-  const { progress, loaded, total } = useProgress()
   useEffect(() => {
-    setUi({ loadProgress: progress, modelsLoaded: loaded, modelsTotal: Math.max(total, 1) })
-  }, [progress, loaded, total])
+    const push = () =>
+      queueMicrotask(() => {
+        const { progress, loaded, total } = useProgress.getState()
+        setUi({ loadProgress: progress, modelsLoaded: loaded, modelsTotal: Math.max(total, 1) })
+      })
+    push()
+    return useProgress.subscribe(push)
+  }, [])
   return null
 }
 
@@ -57,6 +70,7 @@ export default function Stage({ onReady }: { onReady: () => void }) {
           eventSource={document.body}
           eventPrefix="client"
           onCreated={({ gl }) => {
+            tuneRenderer(gl)
             gl.toneMapping = ACESFilmicToneMapping
             gl.toneMappingExposure = 1.05
             gl.outputColorSpace = SRGBColorSpace
@@ -100,31 +114,33 @@ export default function Stage({ onReady }: { onReady: () => void }) {
 
           <LabFloor />
           <Suspense fallback={null}>
-            <HeroStation onReady={onReady} />
+            <Precompile onDone={onReady}>
+              <HeroStation />
+            </Precompile>
           </Suspense>
-          {/* Chapters 02–05. Each suspends separately so the hero never waits for them. */}
-          <Suspense fallback={null}>
+          {/* Chapters 02–10 mount as the story approaches them, so boot only pays for the hero. */}
+          <Nearby beat={1}>
             <BrainsStation />
-          </Suspense>
-          <Suspense fallback={null}>
+          </Nearby>
+          <Nearby beat={2}>
             <TeardownStation />
-          </Suspense>
-          <Suspense fallback={null}>
+          </Nearby>
+          <Nearby beat={3}>
             <SensesStation />
-          </Suspense>
-          <Suspense fallback={null}>
+          </Nearby>
+          <Nearby beat={4}>
             <MotionStation />
-          </Suspense>
+          </Nearby>
           {/* Chapters 06, 07 and 10. 08 and 09 are DOM-led over a dim floor. */}
-          <Suspense fallback={null}>
+          <Nearby beat={5}>
             <WiringStation />
-          </Suspense>
-          <Suspense fallback={null}>
+          </Nearby>
+          <Nearby beat={6}>
             <TalkStation />
-          </Suspense>
-          <Suspense fallback={null}>
+          </Nearby>
+          <Nearby beat={9} ahead={1.4}>
             <PowerOnStation />
-          </Suspense>
+          </Nearby>
 
           {/* Dust in the lamp light: gives a palm-sized board a sense of scale. */}
           <Sparkles

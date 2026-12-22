@@ -150,11 +150,11 @@ export function Preloader({ ready, onDone }: { ready: boolean; onDone: () => voi
         </ol>
       </div>
       <div className="grid-12 items-end pb-8">
-        <p className="display col-span-8 text-[clamp(4rem,14vw,12rem)] tabular-nums leading-none">
+        <p className="display col-span-12 text-[clamp(6rem,26vw,12rem)] tabular-nums leading-none md:col-span-8">
           {String(shown).padStart(3, '0')}
           <span className="text-copper">%</span>
         </p>
-        <p className="label col-span-4 justify-self-end pb-3 text-right text-bone-dim">
+        <p className="label col-span-12 pb-3 text-bone-dim md:col-span-4 md:justify-self-end md:text-right">
           Loading models
           <br />
           and compiling shaders

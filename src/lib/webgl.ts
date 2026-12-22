@@ -11,3 +11,13 @@ export function hasWebGL(): boolean {
   }
   return cached
 }
+
+/**
+ * Production renderer setting. three.js checks every shader for errors by
+ * asking the driver for compile/link status straight away, which blocks until
+ * the GPU process finishes compiling and defeats KHR_parallel_shader_compile.
+ * The check stays on in development, where it catches mistakes.
+ */
+export function tuneRenderer(gl: { debug: { checkShaderErrors: boolean } }) {
+  gl.debug.checkShaderErrors = process.env.NODE_ENV !== 'production'
+}

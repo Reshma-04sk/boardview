@@ -228,7 +228,7 @@ export function Talk({ chapter }: { chapter: Chapter }) {
                 {RADIOS.map((r, i) => (
                   <tr
                     key={r.id}
-                    className={`border-t border-bone-faint transition-opacity duration-500 ${i <= active ? 'opacity-100' : 'opacity-35'} ${i === active ? 'text-copper' : ''}`}
+                    className={`border-t border-bone-faint transition-colors duration-500 ${i === active ? 'text-copper' : i < active ? 'text-bone' : 'text-bone-dim'}`}
                   >
                     <td className="px-3 py-1.5">{r.name}</td>
                     <td className="px-3 py-1.5 tabular-nums">
@@ -240,7 +240,7 @@ export function Talk({ chapter }: { chapter: Chapter }) {
                   </tr>
                 ))}
                 <tr
-                  className={`border-t border-mask ${active >= 0 ? 'opacity-100' : 'opacity-35'}`}
+                  className={`border-t border-mask transition-colors duration-500 ${active >= 0 ? 'text-bone' : 'text-bone-dim'}`}
                 >
                   <td className="px-3 py-1.5">{GATEWAY.name} gateway</td>
                   <td className="px-3 py-1.5">{GATEWAY.band}</td>

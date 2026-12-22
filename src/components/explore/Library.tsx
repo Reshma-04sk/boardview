@@ -13,6 +13,7 @@ import { click } from '@/lib/sound'
 import { Scramble } from '../ui/Scramble'
 import { Inspect } from './Inspect'
 import { PreviewScene } from './PreviewScene'
+import { tuneRenderer } from '@/lib/webgl'
 
 const EXPO = [0.16, 1, 0.3, 1] as const
 
@@ -93,6 +94,7 @@ export function Library() {
           dpr={isMobile() ? 1 : [1, 1.75]}
           gl={{ antialias: true }}
           onCreated={({ gl }) => {
+            tuneRenderer(gl)
             gl.toneMapping = ACESFilmicToneMapping
           }}
         >

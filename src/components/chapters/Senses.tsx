@@ -66,7 +66,7 @@ export function Senses({ chapter }: { chapter: Chapter }) {
   }, [temp, hum, light, motion])
 
   const card =
-    'border border-bone-faint p-4 opacity-30 transition-[opacity,border-color] duration-700 data-[on=1]:border-mask data-[on=1]:opacity-100'
+    'border border-bone-faint p-4 text-bone-dim transition-[color,border-color] duration-700 data-[on=0]:[&_.text-copper]:text-bone-dim data-[on=0]:[&_canvas]:opacity-25 data-[on=1]:border-mask data-[on=1]:text-bone'
 
   return (
     <section

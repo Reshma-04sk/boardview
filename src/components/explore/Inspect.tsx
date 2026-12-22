@@ -12,6 +12,7 @@ import { click } from '@/lib/sound'
 import { hasPinMarkers, PartModel } from '../parts/PartModel'
 import { Scramble } from '../ui/Scramble'
 import { StudioLights } from './StudioLights'
+import { tuneRenderer } from '@/lib/webgl'
 
 const EXPO = [0.16, 1, 0.3, 1] as const
 
@@ -262,6 +263,7 @@ function Viewer(props: {
       camera={{ position: [0, 3, 10], fov: 26 }}
       gl={{ antialias: true }}
       onCreated={({ gl }) => {
+        tuneRenderer(gl)
         gl.toneMapping = ACESFilmicToneMapping
       }}
     >

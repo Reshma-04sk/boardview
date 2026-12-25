@@ -52,6 +52,26 @@ test('boot sequence hands off to the hero, and every chapter is reachable', asyn
   expect(errors, errors.join('\n')).toEqual([])
 })
 
+test('the hero is whole again after scrolling away and back', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('status')).toHaveCount(0, { timeout: 25_000 })
+  // Leave at once, while the letters are still rising, then return.
+  await page.evaluate(() => document.getElementById('teardown')?.scrollIntoView())
+  await page.waitForTimeout(2000)
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await expect(page.getByRole('link', { name: 'Start the build' })).toBeVisible()
+  await expect
+    .poll(() =>
+      page.locator('.hero-char').evaluateAll((chars) =>
+        chars.map((c) => {
+          const m = new DOMMatrix(getComputedStyle(c).transform)
+          return Math.abs(m.m42) < 1
+        }),
+      ),
+    )
+    .toEqual(Array(7).fill(true))
+})
+
 test('menu overlay jumps to a chapter behind the curtain', async ({ page }) => {
   const errors = collectErrors(page)
   await page.goto('/')

@@ -55,18 +55,30 @@ export function Hero({ chapter }: { chapter: Chapter }) {
       )
 
     // Exit, scrubbed: letters drop back into their masks one by one, from the right.
-    gsap.to(split.chars, {
-      yPercent: 115,
-      ease: 'power2.in',
-      stagger: { each: 0.06, from: 'end' },
-      scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom 35%', scrub: 0.6 },
-    })
-    gsap.to('.hero-reveal', {
-      autoAlpha: 0,
-      y: -40,
-      ease: 'none',
-      scrollTrigger: { trigger: root.current, start: '10% top', end: '60% top', scrub: true },
-    })
+    // Start values are explicit: read from the page, they could be caught mid-entry, and
+    // scrolling back to the top would then restore a half-hidden headline.
+    gsap.fromTo(
+      split.chars,
+      { yPercent: 0 },
+      {
+        yPercent: 115,
+        immediateRender: false,
+        ease: 'power2.in',
+        stagger: { each: 0.06, from: 'end' },
+        scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom 35%', scrub: 0.6 },
+      },
+    )
+    gsap.fromTo(
+      '.hero-reveal',
+      { autoAlpha: 1, y: 0 },
+      {
+        autoAlpha: 0,
+        y: -40,
+        immediateRender: false,
+        ease: 'none',
+        scrollTrigger: { trigger: root.current, start: '10% top', end: '60% top', scrub: true },
+      },
+    )
 
     // Magnetic type: each letter is pushed away from the pointer and springs back.
     if (!hasFinePointer()) return () => split.revert()

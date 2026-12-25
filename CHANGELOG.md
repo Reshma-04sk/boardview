@@ -16,6 +16,7 @@
 
 ### Fixed
 
+- **Hero after scrolling back.** Leaving during the entry animation and returning to the top left the headline and copy half hidden. The exit animations now have explicit start values.
 - **Wrong unit.** The HC-SR04 echo time read "MS" because the label style uppercased "µs".
 - **Teardown callouts** on the left were shifted by their own width twice, so they floated away from their parts.
 

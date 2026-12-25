@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-25: Launch fixes
+
+### Added
+
+- **404 page** (`not-found.tsx`) in the site's own design, for unknown URLs and unknown part ids.
+- **Canonical URLs and share cards per page** (`src/lib/metadata.ts`). A shared part link now previews with that part's name instead of the home page's.
+
+### Changed
+
+- **Source link hidden.** The GitHub repo is private, so the link would 404 for visitors. Set `repo` in `profile.ts` to bring it back.
+- **Model caching.** GLBs were cached for a year as immutable, but their names carry no content hash, so a rebuilt model would never have reached returning visitors. They are now cached for a day and refreshed in the background.
+- Part descriptions are shortened at a word boundary, not mid-word.
+
 ## 2026-12-22: Phase 6 (performance)
 
 Lighthouse 12 on `next start` (local production build, Chrome with GPU WebGL). Medians, because single runs swing by up to 20 points with a GPU scene:

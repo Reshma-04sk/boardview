@@ -56,6 +56,32 @@ test('deep link opens the inspect view, and "pairs well with" navigates', async 
   expect(errors, errors.join('\n')).toEqual([])
 })
 
+test('unknown addresses get the site 404 page', async ({ page }) => {
+  for (const path of ['/nope', '/explore/nope']) {
+    const response = await page.goto(path)
+    expect(response?.status()).toBe(404)
+    await expect(page.getByRole('heading', { level: 1, name: 'Open circuit' })).toBeVisible()
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(0)
+  }
+  await page.getByRole('link', { name: /Explore the parts/ }).click()
+  await expect(page).toHaveURL(/\/explore$/)
+})
+
+test('each page has its own canonical URL and share card', async ({ page }) => {
+  for (const path of ['/', '/explore', '/explore/dht22', '/explore/compare']) {
+    await page.goto(path)
+    const canonical = await page.locator('link[rel="canonical"]').getAttribute('href')
+    expect(new URL(canonical!).pathname).toBe(path)
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+      'content',
+      await page.title(),
+    )
+    const image = await page.locator('meta[property="og:image"]').getAttribute('content')
+    const { pathname, search } = new URL(image!)
+    expect((await page.request.get(pathname + search)).headers()['content-type']).toBe('image/png')
+  }
+})
+
 test('compare two boards', async ({ page }) => {
   const errors = collectErrors(page)
   await page.goto('/explore/compare?a=pi-zero&b=arduino-uno')

@@ -7,7 +7,8 @@ export const profile = {
   handle: 'Reshma-04sk',
   role: 'Electronics & Communication Engineering',
   github: 'https://github.com/Reshma-04sk',
-  repo: 'https://github.com/Reshma-04sk/boardview',
+  /** The repo is private, so a link would 404 for visitors. Once public: https://github.com/Reshma-04sk/boardview */
+  repo: null as string | null,
   linkedin: null as string | null,
   resume: null as string | null,
   email: null as string | null,

@@ -14,7 +14,7 @@ const RAILS = ['VIN 9 V', '5V', '3V3', 'GND', 'TX/RX', 'SPI', 'I²C', 'PWM']
 /** Only links that are set; the GitHub profile always is. */
 const LINKS: { label: string; href: string }[] = [
   { label: 'GitHub', href: profile.github },
-  { label: 'Source', href: profile.repo },
+  ...(profile.repo ? [{ label: 'Source', href: profile.repo }] : []),
   ...(profile.linkedin ? [{ label: 'LinkedIn', href: profile.linkedin }] : []),
   ...(profile.resume ? [{ label: 'Resume', href: profile.resume }] : []),
   ...(profile.email ? [{ label: 'Email', href: `mailto:${profile.email}` }] : []),

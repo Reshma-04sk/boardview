@@ -96,4 +96,4 @@ Every later push to `main` redeploys automatically, and pull requests get previe
 
 ## Content rules
 
-Every hardware number on the site must be listed in `src/content/sources.ts` with its source URL. Unverified numbers are flagged there and in `CHANGELOG.md`. Personal details live in `src/content/profile.ts`. The GitHub handle stands in for a name. LinkedIn, resume and email are `null` and stay hidden until you set them.
+Every hardware number on the site must be listed in `src/content/sources.ts` with its source URL. Unverified numbers are flagged there and in `CHANGELOG.md`. Personal details live in `src/content/profile.ts`. The GitHub handle stands in for a name. LinkedIn, resume, email and the repo link are `null` and stay hidden until you set them. Set `repo` only once the GitHub repo is public.

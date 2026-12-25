@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { Credits } from '@/components/Credits'
 import { Experience } from '@/components/Experience'
 import { Hero } from '@/components/chapters/Hero'
@@ -11,6 +12,9 @@ import { Talk } from '@/components/chapters/Talk'
 import { Teardown } from '@/components/chapters/Teardown'
 import { Wiring } from '@/components/chapters/Wiring'
 import { chapters } from '@/content/chapters'
+
+/** Title and share card come from the layout. */
+export const metadata: Metadata = { alternates: { canonical: '/' } }
 
 /**
  * Server-rendered story. Every chapter is a real <section> with real text, so the

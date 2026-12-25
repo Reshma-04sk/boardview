@@ -8,12 +8,12 @@ import { Credits } from '../Credits'
 import { Cursor } from '../ui/Cursor'
 import { Library } from './Library'
 
-/** Header, cursor and grain shared by /explore and /explore/compare. */
+/** Header, cursor and grain shared by /explore, /explore/compare and the 404 page (no active link). */
 export function ExploreFrame({
   active,
   children,
 }: {
-  active: 'explore' | 'compare'
+  active?: 'explore' | 'compare'
   children: React.ReactNode
 }) {
   useEffect(() => setUi({ booted: true }), [])

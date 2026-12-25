@@ -13,13 +13,13 @@ import { stagePortal } from '../portal'
 import { useBoard } from '../useBoard'
 import { Station } from './common'
 
-/** Callouts: node-name prefix in the Pi Zero GLB → label. */
+/** Callouts: node-name prefix in the Pi Zero GLB → label. All open to the left, away from the parts list. */
 const CALLOUTS = [
-  { prefix: 'Processor', label: 'BCM2835 SoC', side: 1 },
+  { prefix: 'Processor', label: 'BCM2835 SoC', side: -1 },
   { prefix: 'GPIO', label: '40-pin GPIO header', side: -1 },
   { prefix: 'SDcardReader', label: 'microSD slot', side: -1 },
-  { prefix: 'MiniHDMI', label: 'Mini HDMI', side: 1 },
-  { prefix: 'MicroUSB', label: 'Micro USB · OTG / power', side: 1 },
+  { prefix: 'MiniHDMI', label: 'Mini HDMI', side: -1 },
+  { prefix: 'MicroUSB', label: 'Micro USB · OTG / power', side: -1 },
 ]
 
 /** Half the board's length plus margin, in world units: the scan sweeps from −SWEEP to +SWEEP. */
@@ -178,17 +178,18 @@ function Callout({
           ref={(el) => {
             if (labels.current) labels.current[index] = el
           }}
-          className={`label flex items-center whitespace-nowrap text-bone ${side < 0 ? '-translate-x-full flex-row-reverse' : ''}`}
+          className={`label flex items-center whitespace-nowrap text-bone ${side < 0 ? 'flex-row-reverse' : ''}`}
           style={{
             opacity: 0,
             transform: `translate(${side < 0 ? 'calc(-100% + 4px)' : '-4px'}, -50%)`,
           }}
         >
           <span className="size-2 shrink-0 rounded-full bg-copper shadow-[0_0_12px_var(--color-copper)]" />
-          <span className="h-px w-14 bg-gradient-to-r from-copper to-bone/50" />
+          <span className="h-px w-5 bg-gradient-to-r from-copper to-bone/50 md:w-14" />
           <span className="border border-bone-faint bg-void/80 px-2.5 py-1.5 backdrop-blur-sm">
-            <span className="mr-2 text-copper">{String(index + 1).padStart(2, '0')}</span>
-            {label}
+            <span className="text-copper md:mr-2">{String(index + 1).padStart(2, '0')}</span>
+            {/* Phones show the number only; the list below names the parts. */}
+            <span className="hidden md:inline">{label}</span>
           </span>
         </div>
       </Html>

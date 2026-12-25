@@ -98,7 +98,7 @@ export function Senses({ chapter }: { chapter: Chapter }) {
                 <span className="text-small text-copper"> cm</span>
               </p>
               <p className="label mt-1 text-bone-dim">
-                echo <span data-v="us">464</span> µs ÷ 58
+                echo <span data-v="us">464</span> <span className="normal-case">µs</span> ÷ 58
               </p>
               <Sparkline
                 sample={distance}

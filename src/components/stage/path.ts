@@ -51,10 +51,12 @@ export const SHOTS: Keyframe<Shot>[] = [
   // 03 Teardown: close on the Pi Zero for the scan, then back off for the explode.
   { at: 2, value: at(STATIONS.teardown, [-2.5, 9, 18], [-2.5, 0, 0], 24) },
   { at: 2.3, value: at(STATIONS.teardown, [-4.5, 8, 18], [-2.5, 0.5, 0], 24) },
-  { at: 2.6, value: at(STATIONS.teardown, [-7, 11, 24], [-2.5, 2, 0], 26) },
-  // 04 Senses: the breadboard bench, wide enough for the sonar wall.
+  { at: 2.45, value: at(STATIONS.teardown, [-6.5, 11, 24], [-2, 2, 0], 29) },
+  // Held until the pinned window ends (2.67), so the callouts stay clear of the copy.
+  { at: 2.68, value: at(STATIONS.teardown, [-6.5, 11, 24], [-2, 2, 0], 29) },
+  // 04 Senses: the breadboard bench, right of the readout cards, with room for the sonar wall.
   { at: 3, value: at(STATIONS.senses, [-2, 12, 46], [-2, 0, 0], 26) },
-  { at: 3.72, value: at(STATIONS.senses, [2, 11, 50], [2, 0, 0], 26) },
+  { at: 3.72, value: at(STATIONS.senses, [-3, 11, 50], [-3, 0, 0], 26) },
   // 05 Motion: actuators in a row, low and close.
   { at: 4, value: at(STATIONS.motion, [-4, 6, 30], [-4, 0, 0], 24) },
   { at: 4.62, value: at(STATIONS.motion, [-1, 7, 30], [-4, 0, 0], 24) },
@@ -78,6 +80,24 @@ export const SHOTS: Keyframe<Shot>[] = [
 /** Chapter 10: how far the camera pulls back as the outro scrolls (multiplies the offset). */
 export function outroPullback(outro: number): number {
   return 1 + 0.45 * quartInOut(outro)
+}
+
+/**
+ * Desktop shots sit off-centre to clear the text columns. On portrait screens the copy is
+ * below the scene instead, so this slides those shots sideways to centre the subject.
+ */
+const PORTRAIT_SHIFT: Keyframe<number>[] = [
+  { at: 1.75, value: 0 },
+  { at: 2, value: 2.5 },
+  { at: 2.45, value: 1.5 },
+  { at: 2.68, value: 1.5 },
+  { at: 3, value: 3 },
+  { at: 3.72, value: 4 },
+  { at: 4, value: 0 },
+]
+
+export function portraitShift(beat: number): number {
+  return sample(beat, PORTRAIT_SHIFT, (a, b, t) => a + (b - a) * t)
 }
 
 export function shotAt(beat: number): Shot {

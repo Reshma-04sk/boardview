@@ -9,9 +9,15 @@
 
 ### Changed
 
-- **Source link hidden.** The GitHub repo is private, so the link would 404 for visitors. Set `repo` in `profile.ts` to bring it back.
+- **Camera framing.** Teardown and Senses no longer run under the text columns, and phones centre their scenes (`portraitShift`).
 - **Model caching.** GLBs were cached for a year as immutable, but their names carry no content hash, so a rebuilt model would never have reached returning visitors. They are now cached for a day and refreshed in the background.
 - Part descriptions are shortened at a word boundary, not mid-word.
+- README rewritten as a datasheet; the developer guide moved to `docs/ARCHITECTURE.md`.
+
+### Fixed
+
+- **Wrong unit.** The HC-SR04 echo time read "MS" because the label style uppercased "µs".
+- **Teardown callouts** on the left were shifted by their own width twice, so they floated away from their parts.
 
 ## 2026-12-22: Phase 6 (performance)
 

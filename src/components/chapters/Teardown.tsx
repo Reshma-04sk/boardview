@@ -63,9 +63,12 @@ export function Teardown({ chapter }: { chapter: Chapter }) {
                 </li>
               ))}
             </ol>
-            <ol className="mt-8 space-y-0">
+            <ol className="mt-4 space-y-0 md:mt-8">
               {PARTS.map((name, i) => (
-                <li key={name} className="flex gap-4 border-b border-bone-faint py-2.5 text-small">
+                <li
+                  key={name}
+                  className="flex gap-4 border-b border-bone-faint py-1.5 text-small md:py-2.5"
+                >
                   <span className="label text-copper">{String(i + 1).padStart(2, '0')}</span>
                   <span>{name}</span>
                 </li>
@@ -78,7 +81,7 @@ export function Teardown({ chapter }: { chapter: Chapter }) {
                 click()
                 setUi({ xray: !xray })
               }}
-              className={`label mt-8 border px-4 py-3 transition-colors duration-200 ${xray ? 'border-copper bg-copper text-void' : 'border-bone-faint text-bone hover:border-copper'}`}
+              className={`label mt-4 border px-4 py-3 transition-colors duration-200 md:mt-8 ${xray ? 'border-copper bg-copper text-void' : 'border-bone-faint text-bone hover:border-copper'}`}
             >
               X-ray {xray ? 'on' : 'off'}
             </button>

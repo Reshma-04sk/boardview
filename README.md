@@ -1,99 +1,117 @@
-# SILICON / Hardware Explorer
+<div align="center">
 
-An immersive WebGL scroll story: the visitor assembles a working IoT system from real ECE hardware, one chapter at a time. Design brief and build plan: [`docs/BRIEF.md`](docs/BRIEF.md).
+<a href="https://boardview-gray.vercel.app"><img src="docs/images/hero.jpg" alt="SILICON hero: a 3D Raspberry Pi Zero floating above the wordmark" width="100%"></a>
 
-## Status
+# SILICON /
 
-| Phase | Scope                                                             | State    |
-| ----- | ----------------------------------------------------------------- | -------- |
-| 1     | Brief                                                             | Done     |
-| 2     | Scaffold, preloader, hero, nav, menu, curtain, HUD, cursor, sound | Done     |
-| 3     | Ch 2–5: brains, teardown, senses, motion                          | Done     |
-| 4     | Ch 6–10: wiring, talk, fundamentals, projects, power-on           | Done     |
-| 5     | Polish, datasheet verification, deployment readiness              | Done     |
-| 6     | Performance (Lighthouse, lazy stations, shader precompile)        | **Done** |
+**Every system starts as a pin.**<br>
+A scroll-driven 3D story that assembles a working IoT system from real electronics, one chapter at a time.
 
-## Pages
+### [▶ Open the live site](https://boardview-gray.vercel.app) · [Browse 32 parts in 3D](https://boardview-gray.vercel.app/explore) · [Compare two boards](https://boardview-gray.vercel.app/explore/compare)
 
-- `/`: the scroll story, all ten chapters:
-  - 01 Hero: the real Pi Zero.
-  - 02 Brains: a turntable with a split-flap spec board, and the MPU/MCU software stack.
-  - 03 Teardown: an x-ray clipping-plane scan, then an explode with callouts.
-  - 04 Senses: sensors dock on a breadboard, and HC-SR04 sonar rings bounce off a wall you move by scrolling.
-  - 05 Motion: scroll drives the SG90 angle while a live PWM scope plots it, then the motor duty ramps and the relay closes.
-  - 06 Wiring: jumpers lay themselves from the HC-SR04's breadboard strip to the Uno in netlist order, then a USB cable to the Pi Zero; when the circuit closes, current particles run along every wire. Hovering a wire or a netlist row highlights both.
-  - 07 Talk: five radios key up in turn with shader rings (the GPS receiver's rings travel inward), and packets hop to an ESP32 gateway and up to a cloud. A log-frequency spectrum chart shows where each one lives; its table is the chart's table view.
-  - 08 Fundamentals: an infinite gallery of R, C, BJT, 555, op-amp and 7805, each with its symbol and governing law. It drifts, follows scroll velocity and leans with it, and can be dragged.
-  - 09 Projects: four build sheets in an asymmetric bento, with block diagrams drawn from registry parts and hover tilt.
-  - 10 Power On: the whole build lights LED by LED as the outro scrolls, the floor's current pulses restart from it, and the camera pulls back. Name and links from `profile.ts`.
-- `/explore`: the 3D parts library, with search, category filters and live previews for every part. One canvas draws all the previews through drei `<View>`, so they share a single WebGL context.
-- `/explore/[id]`: the inspect view, with a shared-element transition from the tile. It offers:
-  - orbit and zoom
-  - an exploded view
-  - pins linked both ways to the pinout list
-  - specs, with † on unverified values
-  - how it works, a typical circuit (netlist) and code with a copy button
-  - "pairs well with" links
-  - sources
-- `/explore/compare?a=&b=`: two boards side by side; rows that differ are marked.
+![Next.js 16](https://img.shields.io/badge/Next.js-16-07090A?style=flat-square&logo=nextdotjs)
+![React 19](https://img.shields.io/badge/React-19-07090A?style=flat-square&logo=react)
+![Three.js](https://img.shields.io/badge/Three.js-R3F-07090A?style=flat-square&logo=threedotjs)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9-07090A?style=flat-square&logo=typescript)
+![GSAP](https://img.shields.io/badge/GSAP-ScrollTrigger-07090A?style=flat-square&logo=greensock)
 
-## Component registry
+</div>
 
-`src/content/registry/` holds one `Part` object per component (32 parts): specs, pinout, how it works, circuit, code, pairs-with and sources. `registry.test.ts` checks that every GLB in the manifest has an entry and that every cross-link resolves.
+## 1. General description
 
-**Adding a part:**
+Datasheets are precise but flat. SILICON puts the same information on a workbench you can scroll through: take a Pi Zero apart, watch an HC-SR04 measure a wall, follow the current down each jumper wire, then switch the whole build on.
 
-1. Drop its `.glb` into the source folder.
-2. Run `npm run models`. It prints a clean id.
-3. Add one `Part` object to the right category file, with `model: { kind: 'glb', glb: '<id>', lengthMm }`.
+It is also a reference. Every part has its own page with a 3D model, pinout, specs, a typical circuit and code to copy.
 
-Parts without a GLB use `model: { kind: 'procedural', builder }`. The builders live in `src/components/parts/procedural.ts`, at real millimetre sizes, with pin meshes tagged so pin markers sit on the metal.
+## 2. Features
 
-## Stack
+<table>
+<tr>
+<td width="50%"><img src="docs/images/teardown.jpg" alt="Exploded Raspberry Pi Zero with numbered callouts"><br><b>Teardown.</b> An x-ray plane sweeps a Pi Zero, then its parts lift off with callouts.</td>
+<td width="50%"><img src="docs/images/senses.jpg" alt="Sensors on a breadboard with live readouts"><br><b>Senses.</b> Scrolling moves a wall; sonar rings bounce off it and the readout computes the distance.</td>
+</tr>
+<tr>
+<td><img src="docs/images/wiring.jpg" alt="Jumper wires between a breadboard and an Arduino Uno"><br><b>Wiring.</b> Jumpers draw themselves in netlist order. When the circuit closes, current flows.</td>
+<td><img src="docs/images/talk.jpg" alt="Five radios sending packets to a gateway beside a spectrum chart"><br><b>Talk.</b> Five radios, one ESP32 gateway and a log-frequency map of where each one lives.</td>
+</tr>
+<tr>
+<td><img src="docs/images/power-on.jpg" alt="The finished build with its LEDs lit"><br><b>Power On.</b> The finished build lights up, LED by LED.</td>
+<td><img src="docs/images/inspect.jpg" alt="Inspect page for the Arduino Uno with specs and pinout"><br><b>Inspect.</b> Orbit, explode, hover a pin, copy the code.</td>
+</tr>
+</table>
 
-Next.js 16 (App Router) · TypeScript · Tailwind v4 · React Three Fiber + drei · @react-three/postprocessing · GSAP (ScrollTrigger, SplitText) · Lenis · Framer Motion (menu, curtain, magnetic controls). Archivo Expanded + JetBrains Mono through `next/font`.
+<p align="center">
+<img src="docs/images/phone-hero.jpg" alt="Hero on a phone" width="30%">
+<img src="docs/images/phone-teardown.jpg" alt="Teardown chapter on a phone" width="30%">
+<img src="docs/images/phone-wiring.jpg" alt="Wiring chapter on a phone" width="30%">
+</p>
 
-## How it fits together
+## 3. Pin configuration
 
-- `src/app/page.tsx` server-renders every chapter as a real `<section data-beat>`. The page reads, indexes and works without WebGL.
-- `src/components/Experience.tsx` is the client shell: Lenis, the beat tracker, the stage and the UI chrome.
-- `src/lib/scroll.ts` turns the scroll position into a fractional **beat** (chapter _n_ at the top of the viewport is beat _n_). The stage reads only the beat.
-- `src/components/stage/path.ts` holds the camera **shots** per beat (position, target, fov), eased with quart in-out and damped per frame in `CameraRig`.
-- Each chapter is a **station** in one world (`src/components/stage/stations/`). One world unit is 10 mm, and `useBoard` scales every GLB to its real size from the manifest.
-- `src/lib/store.ts` is a tiny store for rare UI events (hovered part, sound, menu, curtain). Per-frame values stay in `scrollState`, outside React.
+| Pin | Chapter      | What happens                                             |
+| :-: | ------------ | -------------------------------------------------------- |
+| 01  | Silicon      | A Pi Zero rises out of the dark                          |
+| 02  | The Brains   | Four boards on a turntable: computer or microcontroller? |
+| 03  | Teardown     | X-ray scan, then an exploded view                        |
+| 04  | Senses       | Temperature, light, motion and distance                  |
+| 05  | Motion       | Scroll drives a servo and its live PWM trace             |
+| 06  | Wiring       | Sensor to breadboard to Uno to Pi                        |
+| 07  | Talk         | RFID, LoRa, GPS, Bluetooth and 2.4 GHz                   |
+| 08  | Fundamentals | R, C, BJT, 555, op-amp and 7805, each with its law       |
+| 09  | Projects     | Four build sheets made from the parts above              |
+| 10  | Power On     | Everything, live                                         |
 
-- Stations mount lazily (`Nearby`): each one the first time the story comes within about a chapter of it. Their shaders then compile in the background (`Precompile`, `compileAsync`) before they are first drawn, so boot only pays for the hero. Once the hero is up, the remaining GLBs are prefetched into the HTTP cache when the browser is idle.
+## 4. Block diagram
 
-Dev helpers: `__scroll.beat = 2.5` in the console moves the story.
+```mermaid
+flowchart LR
+  S[Scroll position] --> B[Beat<br>0 to 9]
+  B --> C[Camera path]
+  B --> T[3D stations]
+  B --> D[DOM readouts]
+  R[(Parts registry<br>32 parts)] --> T
+  R --> D
+  R --> E[Library, inspect<br>and compare pages]
+```
 
-## Models
+One number, the **beat**, drives everything, so the 3D scene and the readouts cannot disagree. Chapters are server-rendered HTML first: the page reads and indexes without WebGL.
 
-`npm run models` reads the Sketchfab GLBs from `~/Downloads` (or a path argument). It compresses them (meshopt, WebP textures, node names kept) into `public/models/` and writes `manifest.json` with real sizes and CC BY credits. The site footer is generated from that manifest. See `public/models/LICENSES.md`.
+## 5. Characteristics
 
-## Scripts
+| Parameter                          | Value                               | Conditions                                   |
+| ---------------------------------- | ----------------------------------- | -------------------------------------------- |
+| Lighthouse performance             | 93 desktop / 63 mobile              | Median of 5 local runs, 22 Dec 2026          |
+| Accessibility, best practices, SEO | 100 / 100 / 100                     | Same runs                                    |
+| 3D models                          | 12 GLBs, 48 MB compressed to 4.6 MB | meshopt and WebP                             |
+| Models built in code               | 20 parts                            | Procedural Three.js, real millimetre sizes   |
+| Automated tests                    | 23 unit, 20 browser                 | Browser tests run at desktop and phone sizes |
 
-| Command                              | What it does                                                                                                       |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| `npm run dev`                        | Dev server on http://localhost:3000                                                                                |
-| `npm run build` / `npm start`        | Production build and server                                                                                        |
-| `npm test`                           | Vitest: beat mapping, easing, camera path                                                                          |
-| `npm run e2e`                        | Playwright on desktop and phone in installed Chrome: boot, every chapter, menu jump, reduced motion, clean console |
-| `npm run lint` / `npm run typecheck` | ESLint (with Next rules) / TypeScript                                                                              |
-| `npm run models`                     | Rebuild models and the manifest                                                                                    |
+**Engineering notes**
 
-## Deploying
+- Chapters mount only as you approach them, and their shaders compile in the background first, so scrolling does not hitch.
+- Hardware figures carry sources. Any that could not be checked against an official datasheet are marked † on the site.
+- Reduced-motion, keyboard and no-WebGL visitors get a complete page too.
 
-**Vercel** is the recommended host. This is a Next.js App Router site that prerenders every page (the story, the library, compare and one page per part), plus static GLBs. Vercel builds it with no configuration and serves it from its CDN. Render also works, as a Node web service (`npm ci && npm run build`, then `npm start`), but it runs a server for a static site, and its free tier sleeps between visits.
+## 6. Typical application
 
-**On Vercel:**
+```bash
+git clone https://github.com/Reshma-04sk/boardview.git
+cd boardview
+npm install
+npm run dev      # http://localhost:3000
+```
 
-1. Sign in at vercel.com with GitHub, choose **Add New → Project**, and import `Reshma-04sk/boardview`.
-2. Keep the detected defaults: framework Next.js, build `next build`, Node from `engines` (≥ 20.9).
-3. Deploy. No environment variables are needed: canonical URLs, the sitemap, `robots.txt` and the share image use `VERCEL_PROJECT_PRODUCTION_URL`, which Vercel sets at build time.
-4. With a custom domain, set `SITE_URL=https://your.domain` and redeploy, because these URLs are fixed at build time.
+`npm test` runs the unit tests and `npm run e2e` the browser tests (needs Chrome installed). Set `E2E_BASE_URL` to run them against a deployed site.
 
-Every later push to `main` redeploys automatically, and pull requests get preview URLs.
+## 7. Related documents
 
-## Content rules
+- [Architecture and developer guide](docs/ARCHITECTURE.md): how it fits together, adding a part, deploying
+- [Design brief](docs/BRIEF.md)
+- [Changelog](CHANGELOG.md)
+- [Next up: a build-a-circuit sandbox](docs/SANDBOX-PLAN.md)
 
-Every hardware number on the site must be listed in `src/content/sources.ts` with its source URL. Unverified numbers are flagged there and in `CHANGELOG.md`. Personal details live in `src/content/profile.ts`. The GitHub handle stands in for a name. LinkedIn, resume, email and the repo link are `null` and stay hidden until you set them. Set `repo` only once the GitHub repo is public.
+## 8. Credits
+
+Designed and built by [**@Reshma-04sk**](https://github.com/Reshma-04sk), Electronics & Communication Engineering.
+
+The 12 downloaded models are CC BY 4.0 work by their Sketchfab authors, credited in [LICENSES.md](public/models/LICENSES.md) and on the site.
